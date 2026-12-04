@@ -15,7 +15,11 @@ export function PartnerForm({
   submitLabel: string;
 }) {
   return (
-    <AdminForm action={action} submitLabel={submitLabel}>
+    <AdminForm
+      action={action}
+      submitLabel={submitLabel}
+      draftKey={`partner:${partner?.id ?? "new"}`}
+    >
       <TextField
         name="id"
         label="Identifiant"

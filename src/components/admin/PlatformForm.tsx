@@ -17,7 +17,11 @@ export function PlatformForm({
   submitLabel: string;
 }) {
   return (
-    <AdminForm action={action} submitLabel={submitLabel}>
+    <AdminForm
+      action={action}
+      submitLabel={submitLabel}
+      draftKey={`platform:${platform?.id ?? "new"}`}
+    >
       <div>
         <label className="mb-1 block text-sm font-medium" htmlFor="id">
           Identifiant

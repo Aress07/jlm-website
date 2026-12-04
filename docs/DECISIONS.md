@@ -2,6 +2,10 @@
 
 One paragraph per decision: context, decision, alternatives. Newest first.
 
+## 2026-12-04: Admin autosave is a local draft; post preview; no form reset on error
+
+**Context:** T3.6 asks for autosave and preview. Testing first showed a worse problem: with `<form action={formAction}>`, React 19 resets every uncontrolled field once the action settles, so one validation error wiped everything the admin had typed. **Decision:** `AdminForm` submits through `startTransition(() => formAction(formData))` from `onSubmit`, which skips the reset. Autosave writes the form to `localStorage` (per form, `draftKey`) and offers "Restaurer / Ignorer" on the next visit; it does not write to Firestore, because on a published post an automatic save would push half-finished edits live. It is enabled on the post, platform, stat, flagship and partner forms, not on projects and campaigns, whose row editors cannot restore rows added after load. Preview: `/admin/posts/<slug>/preview` renders the saved post with the public body styles in any language, published or not, with its status (draft, scheduled, expired). **Alternatives considered:** saving drafts to Firestore in a separate `drafts` collection (needs rules, cleanup and conflict handling for a prototype); a live preview of unsaved text (needs client-side sanitizing that matches the server's).
+
 ## 2026-12-04: Deployed as a free prototype (no domain, no paid plan)
 
 **Context:** the team asked whether deployment is free. **Decision:** the site is a prototype: it stays on the free `*.vercel.app` address (no domain), Vercel Hobby (non-commercial: Stripe stays in test mode, no real money), Firebase Spark (Firestore + Auth) and Gmail SMTP, for 0 € a month. Firebase Storage needs the Blaze plan (billing account) since September 2024, so there is no image uploader: image fields keep taking links, and the `https://` crash on project logos and platform screenshots is fixed instead. **Revisit if** the site goes live for real: a domain (OPEN_QUESTIONS #6), Vercel Pro or Netlify (Hobby is non-commercial only), Blaze for uploads, and CMI or PayPal for real payments.

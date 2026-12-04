@@ -18,7 +18,11 @@ export function StatForm({
 }) {
   const isCumulative = stat?.key.endsWith(CUMULATIVE_SUFFIX) ?? false;
   return (
-    <AdminForm action={action} submitLabel={submitLabel}>
+    <AdminForm
+      action={action}
+      submitLabel={submitLabel}
+      draftKey={`stat:${stat?.key ?? "new"}`}
+    >
       <TextField
         name="key"
         label="Identifiant"

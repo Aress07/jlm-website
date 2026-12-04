@@ -3,6 +3,7 @@ import { getAdminDb } from "@/lib/firebase/admin";
 import { postSchema } from "@/lib/validation/schemas";
 import { Card } from "@/components/ui/Card";
 import { PostForm } from "@/components/admin/PostForm";
+import { AdminLinkButton } from "@/components/admin/AdminLinkButton";
 import { updatePost } from "../actions";
 
 export default async function EditPostPage({
@@ -18,7 +19,16 @@ export default async function EditPostPage({
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-bold">Modifier le post</h1>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">Modifier le post</h1>
+        <AdminLinkButton
+          href={`/admin/posts/${slug}/preview`}
+          size="sm"
+          variant="secondary"
+        >
+          Aperçu de la version enregistrée
+        </AdminLinkButton>
+      </div>
       <Card className="max-w-2xl">
         <PostForm
           action={updatePost.bind(null, slug)}

@@ -21,7 +21,11 @@ export function PostForm({
   submitLabel: string;
 }) {
   return (
-    <AdminForm action={action} submitLabel={submitLabel}>
+    <AdminForm
+      action={action}
+      submitLabel={submitLabel}
+      draftKey={`post:${post?.slug ?? "new"}`}
+    >
       <div>
         <label className="mb-1 block text-sm font-medium" htmlFor="slug">
           Slug

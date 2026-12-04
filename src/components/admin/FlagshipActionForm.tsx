@@ -16,7 +16,11 @@ export function FlagshipActionForm({
   submitLabel: string;
 }) {
   return (
-    <AdminForm action={action} submitLabel={submitLabel}>
+    <AdminForm
+      action={action}
+      submitLabel={submitLabel}
+      draftKey={`flagship:${flagshipAction?.slug ?? "new"}`}
+    >
       <TextField
         name="slug"
         label="Slug"

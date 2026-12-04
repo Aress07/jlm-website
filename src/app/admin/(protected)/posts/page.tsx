@@ -56,6 +56,13 @@ export default async function AdminPostsPage() {
                     >
                       Modifier
                     </AdminLinkButton>
+                    <AdminLinkButton
+                      href={`/admin/posts/${post.slug}/preview`}
+                      size="sm"
+                      variant="secondary"
+                    >
+                      Aperçu
+                    </AdminLinkButton>
                     <form
                       action={setPostPublished.bind(
                         null,

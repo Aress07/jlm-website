@@ -15,13 +15,15 @@ Updated at every gate and whenever the PM role rotates (risk #13). Read this bef
 
 **Remaining development work, in order:**
 1. ~~403 screen for wrong-role access~~ **Done** (branch `feat/admin-403-screen`). Also fixed: 4 admin list pages crashed with "No intl context found", and `pnpm emulators` now pins `--project demo-jlm`. Opt-in test: `E2E_AUTH_EMULATOR_HOST=127.0.0.1:9099 pnpm e2e tests/e2e/admin-roles.spec.ts`. Run e2e on `pnpm build && pnpm start`, not `pnpm dev` (see DECISIONS).
-2. Image uploader with mandatory alt text (Firebase Storage), replacing URL fields. **Blocked on a decision:** new Firebase projects may need the Blaze plan for Storage. Also fixes: a pasted `https://` project logo or platform screenshot crashes the page (next/image has no `remotePatterns`); the guide tells admins not to do it.
+2. ~~Image uploader~~ **Dropped for the prototype** (Firebase Storage needs the Blaze plan; see DECISIONS 2026-12-04). **Done instead** (branch `fix/external-image-links`): project logos and platform screenshots accept `https://` links; external images render `unoptimized` (on a production build the old code showed a broken image; in dev it threw).
 3. ~~Real form fields instead of raw JSON~~ **Done** (branch `feat/admin-repeater-fields`, stacked on `feat/admin-403-screen`): `RepeaterField` rows for project figures and leads and the campaign budget; validation errors now name the field and line in French (`src/lib/admin/form-errors.ts`, used by every admin action). Opt-in e2e: `tests/e2e/admin-repeater.spec.ts`. Board guide updated.
 4. ~~CRUD for stats, flagship actions, partners, users~~ **Done** (branch `feat/admin-more-crud`, stacked on the two above): impact figures, flagship actions, partners, users (create with a password-setup link, change role, deactivate, delete, no self-lockout). Team members skipped: no public page (BACKLOG). Run admin e2e with `pnpm e2e:admin` (needs emulators + seed + `E2E_AUTH_EMULATOR_HOST`).
 5. Autosave and preview.
 6. Public site: Home "Latest news" + pinned announcement; per-page OG images (Arabic font); `BreadcrumbList` JSON-LD; JS budget (~158 KB vs 150 KB, replace next-intl `Link`); cookie-less analytics; Impact caravan map (blocked on content).
 
 **Remaining Phase 4 tasks (T4.1–T4.8):** cross-browser incl. iOS Safari; mobile/slow-3G + Lighthouse (never run); manual keyboard + screen-reader pass; security checklist (dependency audit, headers, form abuse, privacy review); production deploy (domain, DNS, analytics, uptime, backups, rollback); admin training session + guide screenshots; launch kit (announcement, QR flyer, ID card print files); closure (credentials to the board, lessons learned).
+
+**The site is a free prototype** (DECISIONS 2026-12-04): `*.vercel.app` address, no domain, Vercel Hobby, Firebase Spark, Stripe test mode.
 
 **Blocked on the board (not code):** RIB/IBAN + reference convention (donations stay off); legal name, address, publication director; CNDP; contact email/phone/WhatsApp/socials; brand colours + vector logos; domain; photo consent; real campaign goals (demo campaign Ramadan 2027 must be unpublished before launch); native AR/EN review (236 UI keys + 149 French-only content fields); final texts from 9 project leads; GODEM TLS and Get a Plet 404; who holds each technical account.
 

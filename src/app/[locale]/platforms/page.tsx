@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/Card";
 import { Link } from "@/lib/i18n/navigation";
 import { PlatformLink } from "@/components/sections/PlatformLink";
 import { getPlatformLinkLabels } from "@/components/sections/platform-link-labels";
-import { isImageSrc } from "@/lib/content/image-src";
+import { isImageSrc, isExternalImage } from "@/lib/content/image-src";
 import type { Platform } from "@/lib/validation/schemas";
 import { staticPageMetadata } from "@/lib/seo/static-metadata";
 
@@ -124,6 +124,7 @@ export default async function PlatformsHubPage({
                     width={640}
                     height={400}
                     sizes="(min-width: 768px) 640px, 100vw"
+                    unoptimized={isExternalImage(platform.screenshot)}
                     className="aspect-[16/10] w-full max-w-xl rounded-2xl object-cover"
                   />
                 )}

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { isImageSrc } from "@/lib/content/image-src";
+import { isExternalImage, isImageSrc } from "@/lib/content/image-src";
 import { cn } from "@/lib/utils/cn";
 
 /**
@@ -31,6 +31,7 @@ export function ProjectLogo({
         width={size}
         height={size}
         sizes={`${size}px`}
+        unoptimized={isExternalImage(src)}
         className="h-full w-full object-contain"
       />
     </span>

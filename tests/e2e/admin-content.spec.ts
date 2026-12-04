@@ -145,4 +145,29 @@ test.describe("Admin content areas", () => {
     await expect(page).toHaveURL(/\/admin\/users$/);
     await expect(page.getByText(email)).toHaveCount(0);
   });
+
+  test("project logo: an https:// link renders instead of crashing", async ({
+    page,
+  }) => {
+    const external = "https://example.org/jlm-e2e-logo.png";
+    await page.goto("/admin/projects/iqraa");
+    const logo = page.getByLabel("Logo (URL)");
+    const original = await logo.inputValue();
+    try {
+      await logo.fill(external);
+      await page.getByRole("button", { name: "Enregistrer" }).click();
+      await expect(page).toHaveURL(/\/admin\/projects$/, { timeout: 15_000 });
+
+      const res = await page.goto("/fr/projects/iqraa");
+      expect(res?.status()).toBe(200);
+      await expect(
+        page.locator(`img[src="${external}"]`).first(),
+      ).toBeAttached();
+    } finally {
+      await page.goto("/admin/projects/iqraa");
+      await page.getByLabel("Logo (URL)").fill(original);
+      await page.getByRole("button", { name: "Enregistrer" }).click();
+      await expect(page).toHaveURL(/\/admin\/projects$/, { timeout: 15_000 });
+    }
+  });
 });

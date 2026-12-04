@@ -12,6 +12,7 @@ import { getPlatformLinkLabels } from "@/components/sections/platform-link-label
 import { ProjectLogo } from "@/components/sections/ProjectLogo";
 import { FallbackNote, fallbackAttrs } from "@/components/ui/FallbackNote";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
 export async function generateMetadata({
   params,
@@ -56,6 +57,16 @@ export default async function ProjectDetailPage({
 
   return (
     <Container className="py-12">
+      <BreadcrumbJsonLd
+        locale={locale}
+        items={[
+          {
+            name: (await getTranslations("nav"))("projects"),
+            path: "/projects",
+          },
+          { name: name.text, path: `/projects/${project.slug}` },
+        ]}
+      />
       <ProjectLogo src={project.logo} size={96} className="mb-6" />
       <h1 className="text-4xl sm:text-5xl" {...fallbackAttrs(name.isFallback)}>
         {name.text}

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { getSiteUrl } from "@/lib/seo/site-url";
 import {
+  breadcrumbList,
   jsonLd,
   languageAlternates,
   localizedPath,
@@ -120,4 +121,37 @@ describe("seo messages (T3.9: unique title and description per page)", () => {
       for (const d of descriptions) expect(d.length).toBeGreaterThan(30);
     });
   }
+});
+
+describe("breadcrumbList", () => {
+  it("numbers the trail and uses absolute, localized URLs", () => {
+    delete process.env.NEXT_PUBLIC_SITE_URL;
+    delete process.env.VERCEL_PROJECT_PRODUCTION_URL;
+    const data = breadcrumbList("ar", [
+      { name: "الرئيسية", path: "/" },
+      { name: "Projets", path: "/projects" },
+      { name: "IQRAA", path: "/projects/iqraa" },
+    ]);
+    expect(data["@type"]).toBe("BreadcrumbList");
+    expect(data.itemListElement).toEqual([
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "الرئيسية",
+        item: "http://localhost:3000/ar",
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Projets",
+        item: "http://localhost:3000/ar/projects",
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: "IQRAA",
+        item: "http://localhost:3000/ar/projects/iqraa",
+      },
+    ]);
+  });
 });

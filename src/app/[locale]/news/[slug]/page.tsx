@@ -16,6 +16,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { PostCard, postTypeKey } from "@/components/sections/PostCard";
 import { ShareLinks } from "@/components/sections/ShareLinks";
 import { POST_BODY_CLASSES as bodyClasses } from "@/lib/content/post-body-classes";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
 type Params = Promise<{ locale: string; slug: string }>;
 
@@ -89,6 +90,13 @@ export default async function PostPage({ params }: { params: Params }) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(article) }}
+      />
+      <BreadcrumbJsonLd
+        locale={locale}
+        items={[
+          { name: (await getTranslations("nav"))("news"), path: "/news" },
+          { name: title.text, path: `/news/${post.slug}` },
+        ]}
       />
       <Link href="/news" className="text-primary text-sm font-medium">
         {t("backToNews")}

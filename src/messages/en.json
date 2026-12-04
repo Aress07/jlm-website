@@ -12,6 +12,7 @@
     "formUnavailable": "The form isn't available right now. Write to us directly:"
   },
   "nav": {
+    "home": "Home",
     "about": "About",
     "projects": "Projects",
     "impact": "Impact",

@@ -104,3 +104,24 @@ export function pageMetadata({
 export function jsonLd(data: Record<string, unknown>): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
+
+/**
+ * schema.org BreadcrumbList (master plan Section 7.12) for a page's trail,
+ * e.g. Accueil > Projets > IQRAA. `items` start at Home; paths are
+ * locale-agnostic (`/projects/iqraa`).
+ */
+export function breadcrumbList(
+  locale: AppLocale,
+  items: { name: string; path: string }[],
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: absoluteUrl(localizedPath(locale, item.path)),
+    })),
+  };
+}

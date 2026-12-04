@@ -10,6 +10,7 @@ import { Link } from "@/lib/i18n/navigation";
 import { ProjectLogo } from "@/components/sections/ProjectLogo";
 import { FallbackNote, fallbackAttrs } from "@/components/ui/FallbackNote";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
 export async function generateMetadata({
   params,
@@ -58,6 +59,10 @@ export default async function PolePage({
 
   return (
     <div>
+      <BreadcrumbJsonLd
+        locale={locale}
+        items={[{ name: name.text, path: `/poles/${pole.slug}` }]}
+      />
       <div
         className="border-b-4 py-12"
         style={{ borderBottomColor: poleAccentVar[pole.slug] }}

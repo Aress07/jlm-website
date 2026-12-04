@@ -14,6 +14,7 @@ import { isCardPaymentsEnabled } from "@/lib/payments/stripe";
 import { pageMetadata, jsonLd, localizedPath } from "@/lib/seo/metadata";
 import { absoluteUrl, getSiteUrl } from "@/lib/seo/site-url";
 import { FormMessages } from "@/components/ui/FormMessages";
+import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
 export async function generateMetadata({
   params,
@@ -78,6 +79,13 @@ export default async function CampaignPage({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd(donateAction) }}
+      />
+      <BreadcrumbJsonLd
+        locale={locale}
+        items={[
+          { name: (await getTranslations("nav"))("donate"), path: "/donate" },
+          { name: title.text, path: `/donate/${campaign.slug}` },
+        ]}
       />
       <ViewTracker event="donate_view" data={{ campaign: campaign.slug }} />
       <h1 className="text-4xl sm:text-5xl">{title.text}</h1>

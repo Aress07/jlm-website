@@ -31,7 +31,7 @@ export default function Loading() {
         width={88}
         height={88}
         sizes="88px"
-        priority
+        loading="eager"
         className="motion-safe:animate-[jlm-pulse_1.6s_ease-in-out_infinite]"
       />
       <div

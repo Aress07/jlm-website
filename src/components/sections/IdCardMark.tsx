@@ -15,7 +15,8 @@ export function IdCardMark({ size = "md" }: { size?: "md" | "lg" }) {
       height={px}
       sizes={`${px}px`}
       className="shrink-0"
-      priority
+      loading="eager"
+      fetchPriority="high"
     />
   );
 }

@@ -52,7 +52,8 @@ export async function Hero() {
               src={siteImages.hero.src}
               alt={imagery("hero")}
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1024px) 560px, 100vw"
               className="object-cover"
             />

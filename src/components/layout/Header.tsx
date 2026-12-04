@@ -36,7 +36,7 @@ export function Header() {
             width={40}
             height={40}
             sizes="40px"
-            priority
+            loading="eager"
           />
           <span className="lg:hidden">
             JLM<span className="sr-only"> — {common("siteName")}</span>

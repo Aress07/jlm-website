@@ -1,4 +1,5 @@
-import { test, expect, type BrowserContext } from "@playwright/test";
+import { test, expect } from "@playwright/test";
+import { authHost, signIn } from "./helpers/admin-auth";
 
 /**
  * Admin role boundaries (master plan Section 5.1, T3.6 AC "an editor cannot
@@ -6,52 +7,9 @@ import { test, expect, type BrowserContext } from "@playwright/test";
  *
  * Opt-in: needs `pnpm emulators` (Auth emulator, project demo-jlm) and the app
  * running against it. Set E2E_AUTH_EMULATOR_HOST (e.g. 127.0.0.1:9099);
- * otherwise this is skipped. Users are created directly in the emulator.
+ * otherwise this is skipped. Users are created in the emulator
+ * (tests/e2e/helpers/admin-auth.ts).
  */
-const authHost = process.env.E2E_AUTH_EMULATOR_HOST;
-const projectId = process.env.E2E_FIREBASE_PROJECT_ID ?? "demo-jlm";
-const idt = `http://${authHost}/identitytoolkit.googleapis.com/v1`;
-
-async function postJson(url: string, body: unknown, headers = {}) {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", ...headers },
-    body: JSON.stringify(body),
-  });
-  return (await res.json()) as { localId?: string; idToken?: string };
-}
-
-/** Signs a user with `role` into the admin and stores the session cookie. */
-async function signIn(
-  context: BrowserContext,
-  baseURL: string,
-  role: "admin" | "editor",
-) {
-  const email = `e2e-${role}@test.local`;
-  const password = "e2e-password-123";
-  const creds = { email, password, returnSecureToken: true };
-
-  let user = await postJson(`${idt}/accounts:signUp?key=fake`, creds);
-  if (!user.localId) {
-    user = await postJson(`${idt}/accounts:signInWithPassword?key=fake`, creds);
-  }
-  await postJson(
-    `${idt}/projects/${projectId}/accounts:update`,
-    { localId: user.localId, customAttributes: JSON.stringify({ role }) },
-    { Authorization: "Bearer owner" },
-  );
-  // Sign in again so the ID token carries the new role claim.
-  const { idToken } = await postJson(
-    `${idt}/accounts:signInWithPassword?key=fake`,
-    creds,
-  );
-
-  const res = await context.request.post(`${baseURL}/api/admin/session`, {
-    data: { idToken },
-  });
-  expect(res.ok()).toBe(true);
-}
-
 const adminOnly = [
   "/admin/settings",
   "/admin/pledges",

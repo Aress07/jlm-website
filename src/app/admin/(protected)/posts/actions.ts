@@ -6,6 +6,7 @@ import { getAdminDb } from "@/lib/firebase/admin";
 import { requireEditorOrAdmin } from "@/lib/security/require-role";
 import { postSchema } from "@/lib/validation/schemas";
 import { sanitizePostBody } from "@/lib/content/sanitize";
+import { adminFormError } from "@/lib/admin/form-errors";
 import type { AdminFormState } from "@/components/admin/AdminForm";
 import {
   formBoolean,
@@ -70,7 +71,7 @@ export async function createPost(
     updatedAt: new Date(),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: adminFormError(parsed.error) };
   }
 
   await db.collection("posts").doc(fields.slug).set(parsed.data);
@@ -99,7 +100,7 @@ export async function updatePost(
     updatedAt: new Date(),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: adminFormError(parsed.error) };
   }
 
   await db.collection("posts").doc(slug).set(parsed.data);

@@ -63,19 +63,23 @@ export function formOptionalDate(
   return value === "" ? undefined : new Date(value);
 }
 
+/** A localized field that may be left entirely blank (e.g. a stat's unit). */
+export function formOptionalLocalized(data: FormData, name: string) {
+  const value = formLocalized(data, name);
+  return value.fr === "" && !value.ar && !value.en ? undefined : value;
+}
+
 /**
- * For nested array-of-object fields (campaign breakdown, project stats and
- * leads) a dynamic repeater UI is out of scope for this pass — admins edit
- * the array as JSON instead. Returns `undefined` for a blank textarea so
- * `.optional()`/`.default()` schema fields keep working; throws a readable
- * error for invalid JSON so the form can show it instead of a 500.
+ * Row indices of a RepeaterField (inputs named `${name}.${index}.${field}`),
+ * in on-screen order. Rows removed in the browser simply leave no inputs.
  */
-export function formJson(data: FormData, name: string): unknown {
-  const raw = formString(data, name);
-  if (raw === "") return undefined;
-  try {
-    return JSON.parse(raw);
-  } catch {
-    throw new Error(`"${name}" is not valid JSON`);
+export function formRowIndices(data: FormData, name: string): number[] {
+  const prefix = `${name}.`;
+  const indices = new Set<number>();
+  for (const key of data.keys()) {
+    if (!key.startsWith(prefix)) continue;
+    const index = key.slice(prefix.length).split(".")[0];
+    if (/^\d+$/.test(index)) indices.add(Number(index));
   }
+  return [...indices].sort((a, b) => a - b);
 }

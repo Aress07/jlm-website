@@ -1,6 +1,7 @@
 import type { Campaign } from "@/lib/validation/schemas";
 import { AdminForm, type AdminFormState } from "@/components/admin/AdminForm";
 import { LocalizedField } from "@/components/admin/LocalizedField";
+import { RepeaterField } from "@/components/admin/RepeaterField";
 
 function toDateInput(date?: Date): string {
   return date ? date.toISOString().slice(0, 10) : "";
@@ -143,24 +144,29 @@ export function CampaignForm({
         />
       </div>
 
-      <div>
-        <label className="mb-1 block text-sm font-medium" htmlFor="breakdown">
-          Répartition du budget (JSON, optionnel) — ex :{" "}
-          <code>{`[{"label":{"fr":"Nourriture"},"amountMAD":5000}]`}</code>
-        </label>
-        <textarea
-          id="breakdown"
-          name="breakdown"
-          rows={3}
-          dir="ltr"
-          defaultValue={
-            campaign?.breakdown.length
-              ? JSON.stringify(campaign.breakdown, null, 2)
-              : ""
-          }
-          className="w-full rounded-md border border-black/10 p-3 font-mono text-xs"
-        />
-      </div>
+      <RepeaterField
+        name="breakdown"
+        legend="Répartition du budget (optionnel)"
+        hint="Les postes de dépense affichés sur la page de la campagne."
+        rowLabel="Poste"
+        addLabel="Ajouter un poste"
+        columns={[
+          {
+            key: "label",
+            label: "Poste (ex : Nourriture)",
+            kind: "localized",
+            required: true,
+          },
+          {
+            key: "amountMAD",
+            label: "Montant (MAD)",
+            kind: "number",
+            required: true,
+            ltr: true,
+          },
+        ]}
+        initialRows={campaign?.breakdown ?? []}
+      />
 
       <label className="flex items-center gap-2 text-sm">
         <input

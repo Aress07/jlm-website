@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { requireEditorOrAdmin } from "@/lib/security/require-role";
 import { platformSchema } from "@/lib/validation/schemas";
+import { adminFormError } from "@/lib/admin/form-errors";
 import type { AdminFormState } from "@/components/admin/AdminForm";
 import {
   formBoolean,
@@ -48,7 +49,7 @@ export async function createPlatform(
     updatedAt: new Date(),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: adminFormError(parsed.error) };
   }
 
   await db.collection("platforms").doc(fields.id).set(parsed.data);
@@ -74,7 +75,7 @@ export async function updatePlatform(
     updatedAt: new Date(),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: adminFormError(parsed.error) };
   }
 
   await db.collection("platforms").doc(id).set(parsed.data);

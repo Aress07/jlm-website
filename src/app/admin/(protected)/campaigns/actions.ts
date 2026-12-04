@@ -5,16 +5,17 @@ import { revalidatePath } from "next/cache";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { requireAdmin } from "@/lib/security/require-role";
 import { campaignSchema } from "@/lib/validation/schemas";
+import { adminFormError } from "@/lib/admin/form-errors";
 import type { AdminFormState } from "@/components/admin/AdminForm";
 import {
   formBoolean,
   formDate,
-  formJson,
   formLocalized,
   formNumber,
   formOptionalString,
   formString,
 } from "@/lib/admin/form-data";
+import { readCampaignBreakdown } from "@/lib/admin/repeater-rows";
 
 function readCampaignFields(data: FormData) {
   return {
@@ -28,7 +29,7 @@ function readCampaignFields(data: FormData) {
     endsAt: formDate(data, "endsAt"),
     featured: formBoolean(data, "featured"),
     cover: formOptionalString(data, "cover"),
-    breakdown: formJson(data, "breakdown") ?? [],
+    breakdown: readCampaignBreakdown(data),
     inKindAccepted: formBoolean(data, "inKindAccepted"),
     published: formBoolean(data, "published"),
   };
@@ -59,7 +60,7 @@ export async function createCampaign(
     updatedAt: new Date(),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: adminFormError(parsed.error) };
   }
 
   await db.collection("campaigns").doc(fields.slug).set(parsed.data);
@@ -97,7 +98,7 @@ export async function updateCampaign(
     updatedAt: new Date(),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: adminFormError(parsed.error) };
   }
 
   await db.collection("campaigns").doc(slug).set(parsed.data);

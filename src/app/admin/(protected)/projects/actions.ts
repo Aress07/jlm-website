@@ -5,17 +5,18 @@ import { revalidatePath } from "next/cache";
 import { getAdminDb } from "@/lib/firebase/admin";
 import { requireEditorOrAdmin } from "@/lib/security/require-role";
 import { projectSchema } from "@/lib/validation/schemas";
+import { adminFormError } from "@/lib/admin/form-errors";
 import type { AdminFormState } from "@/components/admin/AdminForm";
 import {
   formBoolean,
   formCheckboxArray,
-  formJson,
   formLocalized,
   formNumber,
   formOptionalString,
   formString,
   formStringArray,
 } from "@/lib/admin/form-data";
+import { readProjectLeads, readProjectStats } from "@/lib/admin/repeater-rows";
 
 function readProjectFields(data: FormData) {
   return {
@@ -28,8 +29,8 @@ function readProjectFields(data: FormData) {
     cover: formOptionalString(data, "cover"),
     gallery: formStringArray(data, "gallery"),
     platformIds: formCheckboxArray(data, "platformIds"),
-    stats: formJson(data, "stats") ?? [],
-    leads: formJson(data, "leads"),
+    stats: readProjectStats(data),
+    leads: readProjectLeads(data),
     order: formNumber(data, "order"),
     published: formBoolean(data, "published"),
   };
@@ -59,7 +60,7 @@ export async function createProject(
     updatedAt: new Date(),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: adminFormError(parsed.error) };
   }
 
   await db.collection("projects").doc(fields.slug).set(parsed.data);
@@ -90,7 +91,7 @@ export async function updateProject(
     updatedAt: new Date(),
   });
   if (!parsed.success) {
-    return { error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { error: adminFormError(parsed.error) };
   }
 
   await db.collection("projects").doc(slug).set(parsed.data);

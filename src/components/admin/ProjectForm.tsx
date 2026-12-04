@@ -1,6 +1,7 @@
 import type { Platform, Project } from "@/lib/validation/schemas";
 import { AdminForm, type AdminFormState } from "@/components/admin/AdminForm";
 import { LocalizedField } from "@/components/admin/LocalizedField";
+import { RepeaterField } from "@/components/admin/RepeaterField";
 
 export function ProjectForm({
   action,
@@ -128,39 +129,64 @@ export function ProjectForm({
         </fieldset>
       )}
 
-      <div>
-        <label className="mb-1 block text-sm font-medium" htmlFor="stats">
-          Statistiques (JSON, optionnel) — ex :{" "}
-          <code>{`[{"key":"beneficiaries","value":120,"label":{"fr":"Bénéficiaires"}}]`}</code>
-        </label>
-        <textarea
-          id="stats"
-          name="stats"
-          rows={3}
-          dir="ltr"
-          defaultValue={
-            project?.stats.length ? JSON.stringify(project.stats, null, 2) : ""
-          }
-          className="w-full rounded-md border border-black/10 p-3 font-mono text-xs"
-        />
-      </div>
+      <RepeaterField
+        name="stats"
+        legend="Chiffres du projet (optionnel)"
+        hint="Affichés sur la page du projet. Exemple : 120 bénéficiaires."
+        rowLabel="Chiffre"
+        addLabel="Ajouter un chiffre"
+        columns={[
+          { key: "key", label: "", kind: "hidden" },
+          {
+            key: "value",
+            label: "Valeur",
+            kind: "number",
+            required: true,
+            ltr: true,
+          },
+          {
+            key: "label",
+            label: "Libellé (ex : Bénéficiaires)",
+            kind: "localized",
+            required: true,
+          },
+          {
+            key: "unit",
+            label: "Unité (optionnel, ex : MAD, kg)",
+            kind: "localized",
+          },
+        ]}
+        initialRows={project?.stats ?? []}
+      />
 
-      <div>
-        <label className="mb-1 block text-sm font-medium" htmlFor="leads">
-          Responsables (JSON, optionnel) — ex :{" "}
-          <code>{`[{"name":"...","role":{"fr":"Chef de projet"},"consent":true}]`}</code>
-        </label>
-        <textarea
-          id="leads"
-          name="leads"
-          rows={3}
-          dir="ltr"
-          defaultValue={
-            project?.leads?.length ? JSON.stringify(project.leads, null, 2) : ""
-          }
-          className="w-full rounded-md border border-black/10 p-3 font-mono text-xs"
-        />
-      </div>
+      <RepeaterField
+        name="leads"
+        legend="Responsables (optionnel)"
+        hint="Ne cochez l'accord que si la personne a accepté d'être nommée sur le site."
+        rowLabel="Responsable"
+        addLabel="Ajouter un responsable"
+        columns={[
+          { key: "name", label: "Nom", kind: "text", required: true },
+          {
+            key: "role",
+            label: "Rôle (ex : Chef de projet)",
+            kind: "localized",
+            required: true,
+          },
+          {
+            key: "photo",
+            label: "Photo (lien https://, optionnel)",
+            kind: "text",
+            ltr: true,
+          },
+          {
+            key: "consent",
+            label: "La personne a donné son accord pour être nommée",
+            kind: "checkbox",
+          },
+        ]}
+        initialRows={project?.leads ?? []}
+      />
 
       <div>
         <label className="mb-1 block text-sm font-medium" htmlFor="order">

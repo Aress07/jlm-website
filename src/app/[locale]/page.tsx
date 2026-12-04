@@ -4,6 +4,10 @@ import { StatsBand } from "@/components/sections/StatsBand";
 import { PoleCards } from "@/components/sections/PoleCards";
 import { FlagshipActions } from "@/components/sections/FlagshipActions";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { SeasonBanner } from "@/components/sections/SeasonBanner";
+import { LatestNews } from "@/components/sections/LatestNews";
+import { PlatformsTeaser } from "@/components/sections/PlatformsTeaser";
+import { PartnersStrip } from "@/components/sections/PartnersStrip";
 import { getProjects } from "@/lib/content/projects";
 import { resolveLocalized, type AppLocale } from "@/lib/content/locale";
 import { Link } from "@/lib/i18n/navigation";
@@ -69,6 +73,7 @@ export default async function HomePage({
         dangerouslySetInnerHTML={{ __html: jsonLd(organization) }}
       />
       <Hero />
+      <SeasonBanner />
       <StatsBand />
       <PoleCards />
       <FlagshipActions />
@@ -98,6 +103,9 @@ export default async function HomePage({
           </Container>
         </section>
       )}
+      <LatestNews />
+      <PlatformsTeaser />
+      <PartnersStrip />
       <FinalCta />
     </>
   );

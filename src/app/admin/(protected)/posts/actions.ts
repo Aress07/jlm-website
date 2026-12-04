@@ -19,13 +19,15 @@ import {
 } from "@/lib/admin/form-data";
 
 /**
- * Refreshes the public News list, every post page and the RSS feeds in all
- * locales, so a publish shows on the live site immediately (J6) rather
+ * Refreshes the public News list, every post page, the RSS feeds and Home
+ * in all locales, so a publish shows on the live site immediately (J6) rather
  * than after the 60 s ISR floor.
  */
 function revalidatePostViews() {
   revalidatePath("/admin/posts");
   revalidatePath("/[locale]/news", "layout");
+  // Home shows the pinned announcement and the latest posts.
+  revalidatePath("/[locale]", "page");
 }
 
 function readPostFields(data: FormData) {

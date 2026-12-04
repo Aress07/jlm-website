@@ -170,4 +170,65 @@ test.describe("Admin content areas", () => {
       await expect(page).toHaveURL(/\/admin\/projects$/, { timeout: 15_000 });
     }
   });
+
+  test("home: pinned announcement, latest posts and partners appear once published", async ({
+    page,
+  }) => {
+    const pinnedTitle = `Annonce épinglée e2e ${run}`;
+    const postTitle = `Actualité e2e ${run}`;
+    const partnerName = `Partenaire accueil e2e ${run}`;
+
+    async function createPost(slug: string, title: string, pinned: boolean) {
+      await page.goto("/admin/posts/new");
+      const restore = page.getByRole("button", { name: "Ignorer" });
+      if (await restore.isVisible()) await restore.click();
+      await page.getByLabel("Slug", { exact: true }).fill(slug);
+      await page
+        .getByLabel("Type")
+        .selectOption(pinned ? "announcement" : "news");
+      await page.getByLabel("Titre (FR)").fill(title);
+      await page.getByLabel("Extrait (FR)").fill("Extrait de test.");
+      await page.getByLabel(/^Contenu.*\(FR\)$/).fill("<p>Corps.</p>");
+      if (pinned) await page.getByLabel("Épingler en haut de liste").check();
+      await page.getByLabel("Publié").check();
+      await submit(page, "Créer", "/admin/posts");
+    }
+
+    await createPost(`annonce-e2e-${run}`, pinnedTitle, true);
+    await createPost(`actu-e2e-${run}`, postTitle, false);
+    await page.goto("/admin/partners/new");
+    await page.getByLabel("Identifiant").fill(`accueil-e2e-${run}`);
+    await page.getByLabel("Nom du partenaire").fill(partnerName);
+    await page.getByLabel(/^Logo/).fill("/images/brand/jlm-logo.png");
+    await page.getByLabel("Publié").check();
+    await submit(page, "Créer", "/admin/partners");
+
+    try {
+      await page.goto("/fr");
+      const news = page.locator("section[aria-labelledby='latest-news-title']");
+      await expect(
+        news.getByRole("heading", { name: pinnedTitle }),
+      ).toBeVisible();
+      await expect(
+        news.getByRole("heading", { name: postTitle }),
+      ).toBeVisible();
+      // The pinned announcement comes first.
+      await expect(news.getByRole("heading", { level: 3 }).first()).toHaveText(
+        pinnedTitle,
+      );
+      const partners = page.locator(
+        "section[aria-labelledby='partners-strip-title']",
+      );
+      // Lazy-loaded below the fold: scroll to it as a visitor would.
+      const logo = partners.getByRole("img", { name: partnerName });
+      await logo.scrollIntoViewIfNeeded();
+      await expect(logo).toBeVisible();
+    } finally {
+      await page.goto("/admin/posts");
+      await deleteRow(page, pinnedTitle);
+      await deleteRow(page, postTitle);
+      await page.goto("/admin/partners");
+      await deleteRow(page, partnerName);
+    }
+  });
 });

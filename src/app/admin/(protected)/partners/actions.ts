@@ -31,6 +31,8 @@ function readFields(data: FormData) {
 function revalidatePartners() {
   revalidatePath("/admin/partners");
   revalidatePath("/[locale]/partners", "page");
+  // Home shows the partners strip.
+  revalidatePath("/[locale]", "page");
 }
 
 export async function createPartner(

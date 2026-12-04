@@ -28,11 +28,14 @@ export async function FinalCta() {
             <LinkButton href="/join" variant="secondary" size="lg">
               {nav("join")}
             </LinkButton>
+            {/* Solid primary + white outline: on narrow phones this button
+                wraps over the translucent decorative circle, and a
+                transparent background then fell below 4.5:1 contrast. */}
             <LinkButton
               href="/contact"
-              variant="ghost"
+              variant="primary"
               size="lg"
-              className="text-white hover:bg-white/15"
+              className="ring-2 ring-white/80 ring-inset"
             >
               {nav("contact")}
             </LinkButton>

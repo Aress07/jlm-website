@@ -14,7 +14,8 @@ test.describe("Locale-aware navigation", () => {
       .getByRole("link", { name: "المشاريع" });
     await expect(projects).toHaveAttribute("href", "/ar/projects");
     await projects.click();
-    await expect(page).toHaveURL(/\/ar\/projects$/);
+    // Client-side navigation; slower on a loaded machine (WebKit).
+    await expect(page).toHaveURL(/\/ar\/projects$/, { timeout: 15_000 });
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   });
 

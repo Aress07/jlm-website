@@ -20,6 +20,11 @@ export default defineConfig({
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
     { name: "webkit", use: { ...devices["Desktop Safari"] } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"] } },
+    // Android Chrome; also the closest stand-in for Samsung Internet
+    // (Chromium-based), which Playwright cannot drive (T4.1).
     { name: "mobile", use: { ...devices["Pixel 7"] } },
+    // Safari on iPhone (WebKit), the main browser of iOS donors.
+    { name: "iphone", use: { ...devices["iPhone 14"] } },
   ],
 });

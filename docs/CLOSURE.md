@@ -11,7 +11,7 @@ Prepared 4 December 2026 for the JLM board. The project ends as a **working prot
 | Admin panel | Roles (editor, admin) with a 403 screen; news with scheduling, expiry, drafts, preview and local autosave; projects, platforms, impact figures, flagship actions, campaigns, partners, pledges (mark received, CSV), settings, payments, user accounts. Off on the live prototype until a Firebase project is connected. |
 | Quality | 72 unit tests, 14 Firestore rules tests, about 80 end-to-end tests across 5 browser profiles with axe in FR and AR; every public page under the 150 KB JS budget; Lighthouse accessibility and best practices 100. See `docs/PHASE4_QA.md`. |
 | Security | Server-only pledges and payment secrets, security headers and CSP, rate limits and Turnstile on forms, live Stripe keys refused, clean dependency audit. |
-| Documentation | Board guide (Claude Doc: https://claude.ai/artifact/GZ3VNM1Zihe6cgSt3h38n5), `docs/HANDOVER.md`, `docs/DECISIONS.md`, `docs/PHASE4_QA.md`, `docs/LAUNCH_KIT.md`, `docs/OPEN_QUESTIONS.md`, `docs/BACKLOG.md`. |
+| Documentation | Board guide with screenshots (Claude Doc: https://claude.ai/artifact/GZ3VNM1Zihe6cgSt3h38n5), `docs/HANDOVER.md`, `docs/DECISIONS.md`, `docs/PHASE4_QA.md`, `docs/LAUNCH_KIT.md`, `docs/OPEN_QUESTIONS.md`, `docs/BACKLOG.md`. |
 
 ## Budget
 
@@ -53,7 +53,7 @@ Credentials are handed over in person or through a password manager, never in th
 | Manual keyboard and screen-reader pass (T4.3) | A member with NVDA or VoiceOver | |
 | Real-device check: Android on slow 3G, Samsung Internet (T4.1/T4.2) | A member with a phone | |
 | Security checklist sign-off by two members (T4.4) | Two members | `docs/PHASE4_QA.md` |
-| Admin training session; a member publishes a post alone in under 15 minutes (T4.6) | Board + dev | Board guide is ready |
+| Admin training session; a member publishes a post alone in under 15 minutes (T4.6) | Board + dev | Board guide with screenshots is ready |
 | Approve and post the announcement (T4.7) | Board | `docs/LAUNCH_KIT.md` |
 | Bank details, legal name, CNDP, contacts, brand colours, photo consent, translations, project texts | Board | `docs/OPEN_QUESTIONS.md` |
 | Signed handover (this document) | Board | Below |

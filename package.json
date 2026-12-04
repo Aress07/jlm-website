@@ -15,6 +15,7 @@
     "test:rules": "firebase emulators:exec --only firestore \"vitest run tests/unit/firestore.rules.test.ts\"",
     "e2e": "playwright test",
     "seed": "tsx scripts/seed.ts",
+    "measure:js": "node scripts/measure-js.mjs",
     "make-admin": "tsx scripts/make-admin.ts",
     "emulators": "firebase emulators:start --only firestore,auth,storage --project demo-jlm",
     "e2e:admin": "playwright test tests/e2e/admin-roles.spec.ts tests/e2e/admin-repeater.spec.ts tests/e2e/admin-content.spec.ts tests/e2e/admin-drafts.spec.ts --workers=1"

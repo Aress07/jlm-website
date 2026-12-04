@@ -1,25 +1,41 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
-import { useLocale } from "next-intl";
-import { useRouter } from "@/lib/i18n/navigation";
+import { labelLookup, type Labels } from "@/lib/i18n/labels";
+import { useLocale, useRouter } from "@/lib/i18n/navigation";
 import { AmountPicker } from "@/components/donate/AmountPicker";
 import { Button } from "@/components/ui/Button";
 import { Turnstile } from "@/components/ui/Turnstile";
 import { trackEvent } from "@/lib/analytics/track";
 
+/**
+ * One key per submission, so a double click or a retry cannot create two
+ * pledges. Called from the submit handler, never during render.
+ */
+function newIdempotencyKey(): string {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : Math.random().toString(36).slice(2);
+}
+
+/** Full-page navigation to another site (Stripe-hosted Checkout). */
+function goToExternal(url: string) {
+  window.location.assign(url);
+}
+
 export function PledgeForm({
   campaignSlug,
   inKindAccepted,
   cardPaymentsEnabled,
+  labels,
 }: {
   campaignSlug: string;
   inKindAccepted: boolean;
   cardPaymentsEnabled: boolean;
+  labels: Labels<"donate">;
 }) {
-  const t = useTranslations("donate");
-  const locale = useLocale() as "fr" | "ar" | "en";
+  const t = labelLookup(labels);
+  const locale = useLocale();
   const router = useRouter();
 
   const [amount, setAmount] = useState<number | null>(null);
@@ -53,12 +69,7 @@ export function PledgeForm({
     }
 
     setSubmitting(true);
-    // Generated here (an event handler), not during render, since a stable
-    // random/time-based value can't be computed inside render itself.
-    const idempotencyKey =
-      typeof crypto !== "undefined"
-        ? crypto.randomUUID()
-        : Math.random().toString(36);
+    const idempotencyKey = newIdempotencyKey();
     try {
       const res = await fetch("/api/pledges", {
         method: "POST",
@@ -89,7 +100,7 @@ export function PledgeForm({
       trackEvent("pledge_submitted", { campaignSlug });
       if (data.checkoutUrl) {
         // Full browser redirect to Stripe-hosted Checkout.
-        window.location.href = data.checkoutUrl;
+        goToExternal(data.checkoutUrl);
         return;
       }
       // No-database mode returns no reference for bank/in-kind gifts.

@@ -4,7 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { isConfigured } from "@/lib/id-card/contact";
 import { staticPageMetadata } from "@/lib/seo/static-metadata";
-import { FormMessages } from "@/components/ui/FormMessages";
+import { getFormLabels } from "@/lib/i18n/form-labels";
 import { FormUnavailable } from "@/components/sections/FormUnavailable";
 import { canAcceptFormMessages } from "@/lib/forms/availability";
 
@@ -37,9 +37,7 @@ export default async function ContactPage({
 
       <div className="mt-8 grid gap-10 lg:grid-cols-[2fr_1fr]">
         {canAcceptFormMessages() ? (
-          <FormMessages namespaces={["contact"]}>
-            <ContactForm />
-          </FormMessages>
+          <ContactForm labels={await getFormLabels("contact")} />
         ) : (
           <FormUnavailable />
         )}

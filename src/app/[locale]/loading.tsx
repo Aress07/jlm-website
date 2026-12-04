@@ -1,7 +1,7 @@
 "use client";
 
+import { useLocale } from "@/lib/i18n/navigation";
 import Image from "next/image";
-import { useLocale } from "next-intl";
 import type { AppLocale } from "@/lib/content/locale";
 import { boundaryLabels } from "@/lib/i18n/boundary-labels";
 import { JLM_LOGO_SRC } from "@/lib/content/image-src";

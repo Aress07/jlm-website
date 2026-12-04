@@ -1,15 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { labelLookup, type Labels } from "@/lib/i18n/labels";
+import { useLocale } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Turnstile } from "@/components/ui/Turnstile";
 import { trackEvent } from "@/lib/analytics/track";
 import type { Pole, PoleSlug } from "@/lib/validation/schemas";
 
-export function JoinForm({ poles }: { poles: Pole[] }) {
-  const t = useTranslations("join");
-  const locale = useLocale() as "fr" | "ar" | "en";
+export function JoinForm({
+  poles,
+  labels,
+}: {
+  poles: Pole[];
+  labels: Labels<"join">;
+}) {
+  const t = labelLookup(labels);
+  const locale = useLocale();
 
   const [name, setName] = useState("");
   const [school, setSchool] = useState("");

@@ -1,14 +1,13 @@
 "use client";
 
-import { useLocale } from "next-intl";
-import { usePathname } from "@/lib/i18n/navigation";
-import { routing } from "@/lib/i18n/routing";
+import { useLocale, usePathname } from "@/lib/i18n/navigation";
+import { LOCALES, type AppLocale } from "@/lib/content/locale";
 import { cn } from "@/lib/utils/cn";
 import Link from "next/link";
 
 export type LocaleSwitcherLabels = {
   switchLabel: string;
-  names: Record<(typeof routing.locales)[number], string>;
+  names: Record<AppLocale, string>;
 };
 
 /**
@@ -25,7 +24,7 @@ export function LocaleSwitcher({ labels }: { labels: LocaleSwitcherLabels }) {
       aria-label={labels.switchLabel}
       className="flex items-center gap-1 text-sm"
     >
-      {routing.locales.map((loc) => (
+      {LOCALES.map((loc) => (
         <Link
           key={loc}
           href={`/${loc}${pathname === "/" ? "" : pathname}`}

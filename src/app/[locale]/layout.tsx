@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Figtree, Cairo } from "next/font/google";
-import { NextIntlClientProvider, hasLocale } from "next-intl";
+import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "@/lib/i18n/routing";
@@ -73,16 +73,14 @@ export default async function LocaleLayout({
       className={`${latin.variable} ${arabic.variable}`}
     >
       <body>
-        {/* messages={null}: interactive components get their text from the
-            server as props, so the full message catalogue is not sent with
-            every page. Form pages add their own provider with just their
-            section (see FormMessages). */}
-        <NextIntlClientProvider locale={locale} messages={null}>
-          <SkipLink />
-          <Header />
-          <main id="main-content">{children}</main>
-          <Footer />
-        </NextIntlClientProvider>
+        {/* No NextIntlClientProvider here: it ships next-intl's message
+            formatter with every page. Links and the locale switcher read the
+            locale from the URL (src/lib/i18n/navigation.tsx); forms get their
+            labels from the server as props (getFormLabels). */}
+        <SkipLink />
+        <Header />
+        <main id="main-content">{children}</main>
+        <Footer />
       </body>
     </html>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale } from "next-intl";
+import { useLocale } from "@/lib/i18n/navigation";
 import type { AppLocale } from "@/lib/content/locale";
 import { boundaryLabels } from "@/lib/i18n/boundary-labels";
 import { InfoPanel } from "@/components/sections/InfoPanel";

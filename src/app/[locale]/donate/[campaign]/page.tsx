@@ -13,7 +13,7 @@ import { ViewTracker } from "@/components/ui/ViewTracker";
 import { isCardPaymentsEnabled } from "@/lib/payments/stripe";
 import { pageMetadata, jsonLd, localizedPath } from "@/lib/seo/metadata";
 import { absoluteUrl, getSiteUrl } from "@/lib/seo/site-url";
-import { FormMessages } from "@/components/ui/FormMessages";
+import { getFormLabels } from "@/lib/i18n/form-labels";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
 export async function generateMetadata({
@@ -124,13 +124,12 @@ export default async function CampaignPage({
         </div>
       ) : (
         <div className="mt-8 max-w-md">
-          <FormMessages namespaces={["donate"]}>
-            <PledgeForm
-              campaignSlug={campaign.slug}
-              inKindAccepted={campaign.inKindAccepted}
-              cardPaymentsEnabled={isCardPaymentsEnabled()}
-            />
-          </FormMessages>
+          <PledgeForm
+            labels={await getFormLabels("donate")}
+            campaignSlug={campaign.slug}
+            inKindAccepted={campaign.inKindAccepted}
+            cardPaymentsEnabled={isCardPaymentsEnabled()}
+          />
         </div>
       )}
     </Container>

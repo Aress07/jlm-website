@@ -5,7 +5,7 @@ import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { JoinForm } from "@/components/sections/JoinForm";
 import { staticPageMetadata } from "@/lib/seo/static-metadata";
-import { FormMessages } from "@/components/ui/FormMessages";
+import { getFormLabels } from "@/lib/i18n/form-labels";
 import { FormUnavailable } from "@/components/sections/FormUnavailable";
 import { canAcceptFormMessages } from "@/lib/forms/availability";
 
@@ -47,9 +47,7 @@ export default async function JoinPage({
         {settings?.joinOpen === false ? (
           <p className="text-muted">{t("closedNotice")}</p>
         ) : canAcceptFormMessages() ? (
-          <FormMessages namespaces={["join"]}>
-            <JoinForm poles={poles} />
-          </FormMessages>
+          <JoinForm poles={poles} labels={await getFormLabels("join")} />
         ) : (
           <FormUnavailable />
         )}

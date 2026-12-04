@@ -1,16 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { labelLookup, type Labels } from "@/lib/i18n/labels";
+import { useLocale } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Turnstile } from "@/components/ui/Turnstile";
 import { trackEvent } from "@/lib/analytics/track";
 
 type Topic = "general" | "sponsorship" | "press" | "volunteer" | "beneficiary";
 
-export function ContactForm() {
-  const t = useTranslations("contact");
-  const locale = useLocale() as "fr" | "ar" | "en";
+export function ContactForm({ labels }: { labels: Labels<"contact"> }) {
+  const t = labelLookup(labels);
+  const locale = useLocale();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

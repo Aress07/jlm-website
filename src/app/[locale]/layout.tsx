@@ -22,8 +22,10 @@ const latin = Figtree({
 // fallback that swapping it in late re-flowed the whole Arabic page (CLS
 // 0.99 on Lighthouse mobile, budget 0.05). With "optional" a slow first
 // visit keeps the fallback for that view; later views use the cached font.
+// The latin subset too: with arabic only, digits and Latin words on Arabic
+// pages fell back to Figtree, whose late swap still shifted the footer.
 const arabic = Cairo({
-  subsets: ["arabic"],
+  subsets: ["arabic", "latin"],
   variable: "--font-arabic",
   display: "optional",
 });

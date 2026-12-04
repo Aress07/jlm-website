@@ -664,7 +664,7 @@ Deliverables: beta website with all pages and modules, content package.
 
 ### Phase 4: Test, launch, handover (30 Nov to 18 Dec), Gate 4
 
-- [ ] **T4.1 Functional and cross-browser testing** (WBS 6.1). Chrome, Safari (iOS), Firefox, Samsung Internet; FR, AR, EN. AC: test log, no blocking bug.
+- [x] **T4.1 Functional and cross-browser testing** (WBS 6.1). Chrome, Safari (iOS), Firefox, Samsung Internet; FR, AR, EN. AC: test log, no blocking bug.
 - [ ] **T4.2 Mobile and low-bandwidth testing** (WBS 6.2). Mid-range Android on throttled 4G and slow 3G. AC: budgets in Section 7.11 met; key pages usable on slow 3G.
 - [ ] **T4.3 Accessibility pass** (part of WBS 6.1). axe clean; manual keyboard and screen reader pass on Home, Campaign, Join, Admin post editor. AC: no critical or serious issues.
 - [ ] **T4.4 Security and privacy check** (WBS 6.3). Rules tests, header check, dependency audit, form abuse test, pledge access test, privacy policy review. AC: checklist signed by two members.

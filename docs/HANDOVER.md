@@ -2,6 +2,12 @@
 
 Updated at every gate and whenever the PM role rotates (risk #13). Read this before picking up the project.
 
+## 2026-12-04 (end of day): Phase 4 closed as a prototype
+
+**Read `docs/CLOSURE.md` first**: what was delivered, the handover checklist, lessons learned and the items that need people. Test results and how to re-run them are in `docs/PHASE4_QA.md`; the announcement texts and QR codes in `docs/LAUNCH_KIT.md`.
+
+Live: https://jlm-website-lilac.vercel.app (`main` of `Aress07/jlm-website`, no-database mode). Development work from this day's list is done; T4.1 is ticked in the plan. T4.2 to T4.8 acceptance criteria now depend on people, real devices or board decisions (see CLOSURE "Still open"), except Home's LCP (2.8–3.1 s vs 2.5 s), to re-measure with PageSpeed Insights.
+
 ## 2026-12-04: Phase 4 status and remaining work
 
 **Where we are.** Phase 4 (30 Nov to 18 Dec, Gate 4). `feat/gate3-remaining-modules` is level with `main`. The live prototype runs on Vercel in no-database mode (public site + Stripe test-mode card payments, admin shows "Phase 4"). No plan checkboxes are ticked (rule: tick only after merge and an AC shown with real data).

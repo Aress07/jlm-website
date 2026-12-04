@@ -83,3 +83,13 @@ export function formRowIndices(data: FormData, name: string): number[] {
   }
   return [...indices].sort((a, b) => a - b);
 }
+
+/**
+ * Document ids typed by an admin (slugs, keys) end up in URLs and Firestore
+ * paths: lowercase letters, digits and dashes only.
+ */
+export function idError(id: string, label = "Identifiant"): string | null {
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)
+    ? null
+    : `${label} : lettres minuscules sans accents, chiffres et tirets uniquement (ex : caravane-hiver-2026).`;
+}

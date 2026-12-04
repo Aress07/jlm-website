@@ -12,6 +12,7 @@ import { PoleBadge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
 import { FallbackNote, fallbackAttrs } from "@/components/ui/FallbackNote";
 import { FlagshipActions } from "@/components/sections/FlagshipActions";
+import { CUMULATIVE_SUFFIX } from "@/lib/admin/stat-key";
 
 export async function generateMetadata({
   params,
@@ -36,7 +37,7 @@ const tints = [
 ];
 
 /** Cumulative "since 2014" figures get their own band (Section 7.7). */
-const isCumulative = (key: string) => key.endsWith("-since-2014");
+const isCumulative = (key: string) => key.endsWith(CUMULATIVE_SUFFIX);
 
 export default async function ImpactPage({
   params,

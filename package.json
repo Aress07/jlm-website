@@ -16,7 +16,8 @@
     "e2e": "playwright test",
     "seed": "tsx scripts/seed.ts",
     "make-admin": "tsx scripts/make-admin.ts",
-    "emulators": "firebase emulators:start --only firestore,auth,storage --project demo-jlm"
+    "emulators": "firebase emulators:start --only firestore,auth,storage --project demo-jlm",
+    "e2e:admin": "playwright test tests/e2e/admin-roles.spec.ts tests/e2e/admin-repeater.spec.ts tests/e2e/admin-content.spec.ts --workers=1"
   },
   "dependencies": {
     "firebase": "^13.4.0",

@@ -15,11 +15,14 @@ export function LocalizedField({
   label,
   defaultValue,
   multiline = false,
+  optional = false,
 }: {
   name: string;
   label: string;
   defaultValue?: { fr?: string; ar?: string; en?: string };
   multiline?: boolean;
+  /** Lets the French line be left empty too (e.g. an optional unit). */
+  optional?: boolean;
 }) {
   return (
     <fieldset className="flex flex-col gap-2">
@@ -32,8 +35,9 @@ export function LocalizedField({
           {multiline ? (
             <textarea
               name={`${name}.${locale.code}`}
+              aria-label={`${label} (${locale.label})`}
               dir={locale.dir}
-              required={locale.required}
+              required={locale.required && !optional}
               rows={4}
               defaultValue={defaultValue?.[locale.code as "fr" | "ar" | "en"]}
               className="w-full rounded-md border border-black/10 p-3"
@@ -41,8 +45,9 @@ export function LocalizedField({
           ) : (
             <input
               name={`${name}.${locale.code}`}
+              aria-label={`${label} (${locale.label})`}
               dir={locale.dir}
-              required={locale.required}
+              required={locale.required && !optional}
               defaultValue={defaultValue?.[locale.code as "fr" | "ar" | "en"]}
               className="w-full rounded-md border border-black/10 p-3"
             />

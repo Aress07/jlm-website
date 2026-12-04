@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import { authHost, signIn } from "./helpers/admin-auth";
 
 /**
@@ -13,7 +13,33 @@ test.describe.configure({ mode: "serial" });
 
 async function save(page: Page, listPath: string) {
   await page.getByRole("button", { name: "Enregistrer" }).click();
-  await expect(page).toHaveURL(new RegExp(`${listPath}$`));
+  // Saving revalidates every public page: allow for a loaded machine.
+  await expect(page).toHaveURL(new RegExp(`${listPath}$`), {
+    timeout: 15_000,
+  });
+}
+
+/**
+ * Removes rows an interrupted earlier run left behind (their inputs still
+ * carry the test text), then saves. Returns true if anything was removed.
+ */
+async function removeLeftovers(
+  page: Page,
+  group: Locator,
+  testText: string,
+  listPath: string,
+): Promise<boolean> {
+  const leftovers = group.locator(`fieldset:has(input[value="${testText}"])`);
+  const count = await leftovers.count();
+  if (count === 0) return false;
+  for (let i = 0; i < count; i++) {
+    await leftovers
+      .first()
+      .getByRole("button", { name: /^Supprimer/ })
+      .click();
+  }
+  await save(page, listPath);
+  return true;
 }
 
 test.describe("Admin row editors", () => {
@@ -33,6 +59,16 @@ test.describe("Admin row editors", () => {
     await page.goto("/admin/projects/iqraa");
 
     const figures = page.getByRole("group", { name: /Chiffres du projet/ });
+    if (
+      await removeLeftovers(
+        page,
+        figures,
+        "chiffre de test e2e",
+        "/admin/projects",
+      )
+    ) {
+      await page.goto("/admin/projects/iqraa");
+    }
     const rows = figures.getByRole("group", { name: /^Chiffre \d+$/ });
     const before = await rows.count();
     expect(before).toBeGreaterThan(0);
@@ -71,6 +107,16 @@ test.describe("Admin row editors", () => {
     await page.goto("/admin/campaigns/ramadan-2027");
 
     const budget = page.getByRole("group", { name: /Répartition du budget/ });
+    if (
+      await removeLeftovers(
+        page,
+        budget,
+        "poste de test e2e",
+        "/admin/campaigns",
+      )
+    ) {
+      await page.goto("/admin/campaigns/ramadan-2027");
+    }
     const rows = budget.getByRole("group", { name: /^Poste \d+$/ });
     const before = await rows.count();
 

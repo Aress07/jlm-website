@@ -211,6 +211,8 @@ export const partnerSchema = z.object({
   since: z.number().int().optional(),
   published: z.boolean(),
   order: z.number().int(),
+  updatedBy: z.string().optional(),
+  updatedAt: firestoreDate.optional(),
 });
 export type Partner = z.infer<typeof partnerSchema>;
 
@@ -219,8 +221,10 @@ export const statItemSchema = z.object({
   label: localizedSchema,
   value: z.number(),
   unit: localizedSchema.optional(),
-  source: z.string(),
-  asOf: z.string(),
+  source: z.string().min(1),
+  asOf: z.string().min(1),
+  updatedBy: z.string().optional(),
+  updatedAt: firestoreDate.optional(),
 });
 export type StatItem = z.infer<typeof statItemSchema>;
 
@@ -232,6 +236,8 @@ export const flagshipActionSchema = z.object({
   people: z.number().optional(),
   summary: localizedSchema,
   photos: z.array(z.string()).default([]),
+  updatedBy: z.string().optional(),
+  updatedAt: firestoreDate.optional(),
 });
 export type FlagshipAction = z.infer<typeof flagshipActionSchema>;
 

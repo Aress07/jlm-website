@@ -3,7 +3,14 @@
 import { useActionState } from "react";
 import { Button } from "@/components/ui/Button";
 
-export type AdminFormState = { error?: string; success?: boolean } | null;
+export type AdminFormState = {
+  error?: string;
+  success?: boolean;
+  /** A sentence to show after a successful action. */
+  notice?: string;
+  /** A link the admin must copy and send (e.g. a password-setup link). */
+  link?: string;
+} | null;
 
 /**
  * Wraps a create/edit Server Action with `useActionState` so a validation
@@ -34,8 +41,26 @@ export function AdminForm({
       )}
       {state?.success && (
         <p role="status" className="text-success text-sm">
-          Enregistré.
+          {state.notice ?? "Enregistré."}
         </p>
+      )}
+      {state?.link && (
+        <div>
+          <label
+            htmlFor="admin-form-link"
+            className="mb-1 block text-sm font-medium"
+          >
+            Lien à transmettre
+          </label>
+          <input
+            id="admin-form-link"
+            readOnly
+            value={state.link}
+            dir="ltr"
+            onFocus={(e) => e.currentTarget.select()}
+            className="w-full rounded-md border border-black/10 p-2 font-mono text-xs"
+          />
+        </div>
       )}
       <Button type="submit" loading={pending} disabled={pending}>
         {submitLabel}

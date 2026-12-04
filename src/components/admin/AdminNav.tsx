@@ -2,15 +2,19 @@ import Link from "next/link";
 import { SignOutButton } from "@/components/admin/SignOutButton";
 
 // Write permissions follow the master plan's Section 5.1 matrix: `editor`
-// may write posts/projects/platforms; `admin` is also required for
-// campaigns, settings, and pledge status.
+// may write posts/projects/platforms/stats/flagship actions; `admin` is also
+// required for campaigns, pledges, partners, users and settings.
 const items = [
   { href: "/admin", label: "Tableau de bord" },
   { href: "/admin/posts", label: "Actualités" },
   { href: "/admin/projects", label: "Projets" },
   { href: "/admin/platforms", label: "Plateformes" },
+  { href: "/admin/stats", label: "Chiffres d'impact" },
+  { href: "/admin/flagship-actions", label: "Actions phares" },
   { href: "/admin/campaigns", label: "Campagnes", adminOnly: true },
   { href: "/admin/pledges", label: "Promesses de don", adminOnly: true },
+  { href: "/admin/partners", label: "Partenaires", adminOnly: true },
+  { href: "/admin/users", label: "Utilisateurs", adminOnly: true },
   { href: "/admin/settings", label: "Réglages", adminOnly: true },
 ];
 

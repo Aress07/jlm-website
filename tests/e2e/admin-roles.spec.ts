@@ -15,10 +15,21 @@ const adminOnly = [
   "/admin/pledges",
   "/admin/campaigns",
   "/admin/campaigns/new",
+  "/admin/partners",
+  "/admin/partners/new",
+  "/admin/users",
 ];
-const editorPages = ["/admin/posts", "/admin/projects", "/admin/platforms"];
+const editorPages = [
+  "/admin/posts",
+  "/admin/projects",
+  "/admin/platforms",
+  "/admin/stats",
+  "/admin/flagship-actions",
+];
 
 test.describe("Admin roles", () => {
+  // Each test opens up to 12 admin pages in a row.
+  test.describe.configure({ timeout: 90_000 });
   test.skip(!authHost, "Set E2E_AUTH_EMULATOR_HOST to run");
 
   test("an editor gets the 403 screen on admin-only pages", async ({

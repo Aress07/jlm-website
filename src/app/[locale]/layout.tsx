@@ -18,10 +18,14 @@ const latin = Figtree({
   variable: "--font-latin",
   display: "swap",
 });
+// "optional", not "swap": Cairo's glyphs differ enough from the system
+// fallback that swapping it in late re-flowed the whole Arabic page (CLS
+// 0.99 on Lighthouse mobile, budget 0.05). With "optional" a slow first
+// visit keeps the fallback for that view; later views use the cached font.
 const arabic = Cairo({
   subsets: ["arabic"],
   variable: "--font-arabic",
-  display: "swap",
+  display: "optional",
 });
 
 export function generateStaticParams() {

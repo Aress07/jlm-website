@@ -13,6 +13,11 @@ Updated at every gate and whenever the PM role rotates (risk #13). Read this bef
 
 **Done today:** board/admin user guide written in English as a Claude Doc: https://claude.ai/artifact/GZ3VNM1Zihe6cgSt3h38n5 (T4.6 manual, minus screenshots). It describes the admin as it is now; update it when admin features below ship. Found while writing it: bank-transfer "mark received" (`Reçu` button + `recomputeCampaignTotal`) already works in database mode.
 
+
+**Phase 4 fixes verified (4 Dec):** admin without a database (proxy rewrite, 0 server errors), security headers + CSP, FinalCta contrast; 20/20 admin e2e, 247/248 public e2e on Chromium, Firefox, WebKit, Android and iPhone (the one WebKit failure was a timing flake, fixed), 14/14 Firestore rules tests, 72 unit tests.
+
+**Card payments from the admin** (branch `feat/admin-payments`, stacked on `fix/admin-no-database`): /admin/payments saves Stripe test keys to server-only `secrets/payments`; env vars stay the fallback. Unit tested (72 pass). Browser test `tests/e2e/admin-payments.spec.ts`: 4/4 pass. Deploy the updated `firestore.rules` (new `secrets` rule) with the Firebase project.
+
 **Remaining development work, in order:**
 1. ~~403 screen for wrong-role access~~ **Done** (branch `feat/admin-403-screen`). Also fixed: 4 admin list pages crashed with "No intl context found", and `pnpm emulators` now pins `--project demo-jlm`. Opt-in test: `E2E_AUTH_EMULATOR_HOST=127.0.0.1:9099 pnpm e2e tests/e2e/admin-roles.spec.ts`. Run e2e on `pnpm build && pnpm start`, not `pnpm dev` (see DECISIONS).
 2. ~~Image uploader~~ **Dropped for the prototype** (Firebase Storage needs the Blaze plan; see DECISIONS 2026-12-04). **Done instead** (branch `fix/external-image-links`): project logos and platform screenshots accept `https://` links; external images render `unoptimized` (on a production build the old code showed a broken image; in dev it threw).

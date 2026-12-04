@@ -18,6 +18,7 @@ const adminOnly = [
   "/admin/partners",
   "/admin/partners/new",
   "/admin/users",
+  "/admin/payments",
 ];
 const editorPages = [
   "/admin/posts",
@@ -78,6 +79,24 @@ test.describe("Admin roles", () => {
         }),
       ).toHaveCount(0);
     }
+  });
+
+  test("an admin signs in through the login page", async ({
+    page,
+    context,
+    baseURL,
+  }) => {
+    // Makes sure the account exists, then signs in like a person would:
+    // the browser talks to Firebase Auth, so this also checks the CSP.
+    await signIn(context, baseURL!, "admin");
+    await context.clearCookies();
+    await page.goto("/admin/login");
+    await page.getByLabel("Email").fill("e2e-admin@test.local");
+    await page.getByLabel("Mot de passe").fill("e2e-password-123");
+    await page.getByRole("button", { name: "Se connecter" }).click();
+    await expect(
+      page.getByRole("heading", { name: "Tableau de bord" }),
+    ).toBeVisible({ timeout: 15_000 });
   });
 
   test("a signed-out visitor is sent to the login page", async ({ page }) => {

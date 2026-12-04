@@ -80,6 +80,18 @@ describe("pledges / contactMessages / joinRequests are server-only", () => {
   });
 });
 
+describe("payment secrets are server-only", () => {
+  it("not even an admin client can read or write secrets/payments", async () => {
+    const admin = testEnv
+      .authenticatedContext("admin-uid", { role: "admin" })
+      .firestore();
+    await assertFails(getDoc(doc(admin, "secrets/payments")));
+    await assertFails(
+      setDoc(doc(admin, "secrets/payments"), { provider: "stripe" }),
+    );
+  });
+});
+
 describe("public read of published content", () => {
   it("anonymous client can read a published post", async () => {
     await testEnv.withSecurityRulesDisabled(async (ctx) => {

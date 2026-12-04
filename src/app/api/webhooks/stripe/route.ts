@@ -1,14 +1,22 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import type Stripe from "stripe";
-import { getStripeClient, isCardPaymentsEnabled } from "@/lib/payments/stripe";
+import { getPaymentConfig } from "@/lib/payments/config";
+import { stripeClientFor } from "@/lib/payments/stripe";
 import { revalidatePath } from "next/cache";
 import { hasDatabase } from "@/lib/firebase/mode";
 
 export async function POST(request: Request) {
   const signature = request.headers.get("stripe-signature");
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!signature || !webhookSecret || !isCardPaymentsEnabled()) {
+  // Keys and webhook secret from /admin/payments, or the STRIPE_* env vars.
+  const config = await getPaymentConfig();
+  const webhookSecret = config.stripe.webhookSecret;
+  if (
+    !signature ||
+    !webhookSecret ||
+    config.provider !== "stripe" ||
+    config.stripe.keyStatus !== "test"
+  ) {
     return NextResponse.json(
       { error: "Webhook not configured" },
       { status: 400 },
@@ -18,7 +26,7 @@ export async function POST(request: Request) {
   const rawBody = await request.text();
   let event: Stripe.Event;
   try {
-    event = getStripeClient().webhooks.constructEvent(
+    event = stripeClientFor(config.stripe.secretKey!).webhooks.constructEvent(
       rawBody,
       signature,
       webhookSecret,

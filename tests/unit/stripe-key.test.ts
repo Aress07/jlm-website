@@ -3,6 +3,9 @@ import { stripeKeyStatus } from "@/lib/payments/stripe-key";
 
 // `server-only` throws outside Next's server bundle; stub it for tests.
 vi.mock("server-only", () => ({}));
+// No database here: keys come from the STRIPE_* environment variables
+// (the admin-saved settings are covered by payment-config.test.ts).
+vi.mock("@/lib/firebase/mode", () => ({ hasDatabase: () => false }));
 
 // Fake keys only: these are format fixtures, not credentials.
 const FAKE_TEST_KEY = "sk_test_FAKE0000000000000000";
@@ -52,14 +55,14 @@ describe("Stripe client gate", () => {
 
   it("enables card payments with a test key", async () => {
     const stripe = await load(FAKE_TEST_KEY);
-    expect(stripe.isCardPaymentsEnabled()).toBe(true);
-    expect(() => stripe.getStripeClient()).not.toThrow();
+    await expect(stripe.isCardPaymentsEnabled()).resolves.toBe(true);
+    await expect(stripe.getStripeClient()).resolves.toBeTruthy();
   });
 
   it("disables card payments and refuses a client with a live key", async () => {
     const stripe = await load(FAKE_LIVE_KEY);
-    expect(stripe.isCardPaymentsEnabled()).toBe(false);
-    expect(() => stripe.getStripeClient()).toThrow(/not a Stripe test key/);
+    await expect(stripe.isCardPaymentsEnabled()).resolves.toBe(false);
+    await expect(stripe.getStripeClient()).rejects.toThrow(/not a test key/);
     // The warning must never include the key itself.
     const logged = vi.mocked(console.error).mock.calls.flat().join(" ");
     expect(logged).not.toContain(FAKE_LIVE_KEY);
@@ -67,7 +70,7 @@ describe("Stripe client gate", () => {
 
   it("stays off with no key", async () => {
     const stripe = await load(undefined);
-    expect(stripe.isCardPaymentsEnabled()).toBe(false);
-    expect(() => stripe.getStripeClient()).toThrow(/not configured/);
+    await expect(stripe.isCardPaymentsEnabled()).resolves.toBe(false);
+    await expect(stripe.getStripeClient()).rejects.toThrow(/No Stripe key/);
   });
 });

@@ -1,43 +1,49 @@
 import "server-only";
 import Stripe from "stripe";
-import { stripeKeyStatus } from "@/lib/payments/stripe-key";
+import { getPaymentConfig } from "@/lib/payments/config";
 
 /**
- * Card payments are test-mode only (see docs/BACKLOG.md: real online payment
- * is release 2, and Stripe does not pay out to Moroccan bank accounts). The
- * feature is gated on STRIPE_SECRET_KEY holding a Stripe *test* key; with no
- * key, or with a live key, the site behaves exactly as before: bank-transfer
- * pledges only.
+ * Card payments are test-mode only (docs/DECISIONS.md: no merchant
+ * agreement, and Stripe does not pay out to Moroccan bank accounts). The
+ * configuration comes from /admin/payments (Firestore `secrets/payments`)
+ * or, failing that, the STRIPE_* environment variables. Only Stripe *test*
+ * keys enable card payments; anything else leaves bank transfer only.
  */
 let warnedAboutRejectedKey = false;
 
-export function isCardPaymentsEnabled(): boolean {
-  const status = stripeKeyStatus(process.env.STRIPE_SECRET_KEY);
-  if (status === "rejected" && !warnedAboutRejectedKey) {
+export async function isCardPaymentsEnabled(): Promise<boolean> {
+  const config = await getPaymentConfig();
+  if (config.stripe.keyStatus === "rejected" && !warnedAboutRejectedKey) {
     warnedAboutRejectedKey = true;
     // Never log the key itself.
     console.error(
-      "[payments] STRIPE_SECRET_KEY is not a Stripe test key (sk_test_/rk_test_). Card payments stay disabled: live payments are not approved (docs/DECISIONS.md).",
+      `[payments] The Stripe key from ${config.source === "admin" ? "/admin/payments" : "STRIPE_SECRET_KEY"} is not a test key (sk_test_/rk_test_). Card payments stay disabled: live payments are not approved (docs/DECISIONS.md).`,
     );
   }
-  return status === "test";
+  return config.cardEnabled;
 }
 
-let stripeClient: Stripe | null = null;
+/** One client per key, so changing the key in the admin takes effect. */
+const clients = new Map<string, Stripe>();
 
-export function getStripeClient(): Stripe {
-  if (!stripeClient) {
-    const key = process.env.STRIPE_SECRET_KEY;
-    const status = stripeKeyStatus(key);
-    if (status === "missing") {
-      throw new Error("STRIPE_SECRET_KEY is not configured");
-    }
-    if (status === "rejected") {
-      throw new Error(
-        "STRIPE_SECRET_KEY is not a Stripe test key; live payments are disabled",
-      );
-    }
-    stripeClient = new Stripe(key!.trim());
+export function stripeClientFor(secretKey: string): Stripe {
+  let client = clients.get(secretKey);
+  if (!client) {
+    client = new Stripe(secretKey);
+    clients.set(secretKey, client);
   }
-  return stripeClient;
+  return client;
+}
+
+export async function getStripeClient(): Promise<Stripe> {
+  const config = await getPaymentConfig();
+  if (config.stripe.keyStatus === "missing") {
+    throw new Error("No Stripe key is configured");
+  }
+  if (config.stripe.keyStatus === "rejected") {
+    throw new Error(
+      "The Stripe key is not a test key; live payments are disabled",
+    );
+  }
+  return stripeClientFor(config.stripe.secretKey!);
 }

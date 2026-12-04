@@ -12,7 +12,7 @@ export function TextField({
   name: string;
   label: string;
   defaultValue?: string | number;
-  type?: "text" | "number" | "email" | "url";
+  type?: "text" | "number" | "email" | "url" | "password";
   required?: boolean;
   disabled?: boolean;
   /** Left-to-right input (ids, URLs, numbers). */
@@ -29,6 +29,7 @@ export function TextField({
         name={name}
         type={type}
         step={type === "number" ? "any" : undefined}
+        autoComplete={type === "password" ? "off" : undefined}
         required={required}
         disabled={disabled}
         defaultValue={defaultValue}

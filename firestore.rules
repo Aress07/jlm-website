@@ -85,6 +85,12 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Payment keys (/admin/payments): read and written only by the server
+    // through the Admin SDK, never by a browser, not even an admin's.
+    match /secrets/{docId} {
+      allow read, write: if false;
+    }
+
     match /users/{uid} {
       allow read: if isAdmin() || request.auth.uid == uid;
       allow write: if isAdmin();

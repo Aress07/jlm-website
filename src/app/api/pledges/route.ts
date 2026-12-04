@@ -8,7 +8,7 @@ import { isRateLimited, clientIpFrom } from "@/lib/security/rate-limit";
 import { sendEmail } from "@/lib/email/send";
 import { getPublicSettings } from "@/lib/content/settings";
 import { toMillis } from "@/lib/utils/firestore-date";
-import { getStripeClient, isCardPaymentsEnabled } from "@/lib/payments/stripe";
+import { getCardProvider } from "@/lib/payments/providers";
 import { hasDatabase } from "@/lib/firebase/mode";
 import { getCampaign } from "@/lib/content/campaigns";
 import { isEmailConfigured } from "@/lib/email/send";
@@ -98,7 +98,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ reference: existing.docs[0].data().reference });
   }
 
-  if (input.paymentMethod === "card" && !isCardPaymentsEnabled()) {
+  const cardProvider =
+    input.paymentMethod === "card" ? await getCardProvider() : null;
+  if (input.paymentMethod === "card" && !cardProvider) {
     return NextResponse.json(
       { error: "Card payment is not configured" },
       { status: 400 },
@@ -139,27 +141,17 @@ export async function POST(request: Request) {
     idempotencyKey: input.idempotencyKey,
   });
 
-  // Card is a Stripe Checkout test-mode redirect (see src/lib/payments/stripe.ts);
-  // the pledge stays "pledged" until the webhook confirms payment.
-  if (input.paymentMethod === "card") {
-    const origin = new URL(request.url).origin;
-    const currency = (process.env.STRIPE_CURRENCY ?? "mad").toLowerCase();
-    const session = await getStripeClient().checkout.sessions.create({
-      mode: "payment",
-      allowed_payment_method_types: ["card"],
-      customer_email: input.email,
-      line_items: [
-        {
-          quantity: 1,
-          price_data: {
-            currency,
-            unit_amount: Math.round(input.amountMAD * 100),
-            product_data: { name: `JLM ENSAM — ${reference}` },
-          },
-        },
-      ],
-      success_url: `${origin}/${input.locale}/donate/thanks?ref=${encodeURIComponent(reference)}&campaign=${encodeURIComponent(input.campaignSlug)}&method=card`,
-      cancel_url: `${origin}/${input.locale}/donate/${input.campaignSlug}`,
+  // Card: a hosted checkout from the provider chosen in /admin/payments
+  // (Stripe, test mode); the pledge stays "pledged" until the webhook
+  // confirms payment.
+  if (cardProvider) {
+    const session = await cardProvider.createCheckout({
+      amountMAD: input.amountMAD,
+      email: input.email,
+      reference,
+      campaignSlug: input.campaignSlug,
+      locale: input.locale,
+      origin: new URL(request.url).origin,
       metadata: {
         pledgeId: pledgeRef.id,
         reference,
@@ -167,8 +159,8 @@ export async function POST(request: Request) {
       },
     });
     await pledgeRef.update({
-      paymentProvider: "stripe",
-      stripeSessionId: session.id,
+      paymentProvider: cardProvider.id,
+      stripeSessionId: session.sessionId,
     });
 
     if (input.email) {
@@ -218,7 +210,9 @@ async function handleWithoutDatabase(
       { status: 409 },
     );
   }
-  if (input.paymentMethod === "card" && !isCardPaymentsEnabled()) {
+  const cardProvider =
+    input.paymentMethod === "card" ? await getCardProvider() : null;
+  if (input.paymentMethod === "card" && !cardProvider) {
     return NextResponse.json(
       { error: "Card payment is not configured" },
       { status: 400 },
@@ -233,33 +227,17 @@ async function handleWithoutDatabase(
   // session id, so this reference only helps the donor quote their gift.
   const reference = await generatePledgeReference(async () => false);
 
-  if (input.paymentMethod === "card") {
-    const origin = new URL(request.url).origin;
-    const currency = (process.env.STRIPE_CURRENCY ?? "mad").toLowerCase();
-    const metadata = { reference, campaignSlug: input.campaignSlug };
-    const session = await getStripeClient().checkout.sessions.create(
-      {
-        mode: "payment",
-        allowed_payment_method_types: ["card"],
-        customer_email: input.email,
-        line_items: [
-          {
-            quantity: 1,
-            price_data: {
-              currency,
-              unit_amount: Math.round(input.amountMAD * 100),
-              product_data: { name: `JLM ENSAM — ${reference}` },
-            },
-          },
-        ],
-        success_url: `${origin}/${input.locale}/donate/thanks?ref=${encodeURIComponent(reference)}&campaign=${encodeURIComponent(input.campaignSlug)}&method=card`,
-        cancel_url: `${origin}/${input.locale}/donate/${input.campaignSlug}`,
-        metadata,
-        payment_intent_data: { metadata },
-      },
-      // A double-submitted form returns the same session instead of two.
-      { idempotencyKey: input.idempotencyKey },
-    );
+  if (cardProvider) {
+    const session = await cardProvider.createCheckout({
+      amountMAD: input.amountMAD,
+      email: input.email,
+      reference,
+      campaignSlug: input.campaignSlug,
+      locale: input.locale,
+      origin: new URL(request.url).origin,
+      metadata: { reference, campaignSlug: input.campaignSlug },
+      idempotencyKey: input.idempotencyKey,
+    });
     return NextResponse.json({ reference, checkoutUrl: session.url });
   }
 

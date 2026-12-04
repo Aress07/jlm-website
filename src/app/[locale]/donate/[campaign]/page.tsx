@@ -128,7 +128,7 @@ export default async function CampaignPage({
             labels={await getFormLabels("donate")}
             campaignSlug={campaign.slug}
             inKindAccepted={campaign.inKindAccepted}
-            cardPaymentsEnabled={isCardPaymentsEnabled()}
+            cardPaymentsEnabled={await isCardPaymentsEnabled()}
           />
         </div>
       )}

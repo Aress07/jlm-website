@@ -13,6 +13,7 @@ const items = [
   { href: "/admin/flagship-actions", label: "Actions phares" },
   { href: "/admin/campaigns", label: "Campagnes", adminOnly: true },
   { href: "/admin/pledges", label: "Promesses de don", adminOnly: true },
+  { href: "/admin/payments", label: "Paiements", adminOnly: true },
   { href: "/admin/partners", label: "Partenaires", adminOnly: true },
   { href: "/admin/users", label: "Utilisateurs", adminOnly: true },
   { href: "/admin/settings", label: "Réglages", adminOnly: true },

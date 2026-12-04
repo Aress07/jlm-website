@@ -289,6 +289,27 @@ export type Settings = z.infer<typeof settingsSchema>;
 
 export const userRoleSchema = z.enum(["admin", "editor"]);
 
+/**
+ * Card payment settings (Firestore `secrets/payments`, server-only). Set in
+ * /admin/payments; see src/lib/payments/config-resolve.ts.
+ */
+export const paymentSettingsSchema = z.object({
+  provider: z.enum(["stripe", "none"]),
+  cardEnabled: z.boolean(),
+  stripe: z
+    .object({
+      secretKey: z.string().optional(),
+      webhookSecret: z.string().optional(),
+      currency: z
+        .string()
+        .regex(/^[a-z]{3}$/)
+        .optional(),
+    })
+    .optional(),
+  updatedBy: z.string().optional(),
+  updatedAt: firestoreDate.optional(),
+});
+
 export const contactFormSchema = z.object({
   name: z.string().min(1).max(200),
   email: z.string().email(),

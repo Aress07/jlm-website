@@ -1,5 +1,4 @@
-import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/security/admin-session";
+import { requireAdminPage } from "@/lib/security/require-role";
 import { getAdminSettings } from "@/lib/content/settings";
 import { Card } from "@/components/ui/Card";
 import { AdminForm } from "@/components/admin/AdminForm";
@@ -7,9 +6,7 @@ import { LocalizedField } from "@/components/admin/LocalizedField";
 import { updateSettings } from "./actions";
 
 export default async function AdminSettingsPage() {
-  const session = await getAdminSession();
-  if (session?.role !== "admin") redirect("/admin");
-
+  await requireAdminPage();
   const settings = await getAdminSettings();
 
   return (

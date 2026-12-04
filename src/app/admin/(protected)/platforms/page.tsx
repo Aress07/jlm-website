@@ -1,7 +1,8 @@
 import { getAdminDb } from "@/lib/firebase/admin";
 import { platformSchema } from "@/lib/validation/schemas";
 import { Card } from "@/components/ui/Card";
-import { Button, LinkButton } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
+import { AdminLinkButton } from "@/components/admin/AdminLinkButton";
 import { ConfirmSubmitButton } from "@/components/admin/ConfirmSubmitButton";
 import { deletePlatform, setPlatformPublished } from "./actions";
 
@@ -19,9 +20,9 @@ export default async function AdminPlatformsPage() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">Plateformes</h1>
-        <LinkButton href="/admin/platforms/new" size="sm">
+        <AdminLinkButton href="/admin/platforms/new" size="sm">
           Nouvelle plateforme
-        </LinkButton>
+        </AdminLinkButton>
       </div>
 
       <Card className="overflow-x-auto">
@@ -46,13 +47,13 @@ export default async function AdminPlatformsPage() {
                 </td>
                 <td className="p-2">
                   <div className="flex flex-wrap gap-2">
-                    <LinkButton
+                    <AdminLinkButton
                       href={`/admin/platforms/${platform.id}`}
                       size="sm"
                       variant="secondary"
                     >
                       Modifier
-                    </LinkButton>
+                    </AdminLinkButton>
                     <form
                       action={setPlatformPublished.bind(
                         null,

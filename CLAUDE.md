@@ -1,6 +1,6 @@
 # JLM website: rules for Claude Code
 
-Read `JLM_WEBSITE_EXECUTION_PLAN.md` first. It is the source of truth. `JLM_PHASE3_DEMO_EXECUTION_PLAN.md` narrows Phase 3 into a day-by-day plan and cross-references `JLM_Risk_Register_Phase3.xlsx`.
+Read `JLM_WEBSITE_EXECUTION_PLAN.md` first. It is the source of truth. For current status and the remaining work, read the latest entry in `docs/HANDOVER.md` (plan checkboxes are not ticked). `JLM_PHASE3_DEMO_EXECUTION_PLAN.md` narrows Phase 3 into a day-by-day plan and cross-references `JLM_Risk_Register_Phase3.xlsx`.
 
 ## Commands
 

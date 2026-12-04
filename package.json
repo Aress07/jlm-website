@@ -16,7 +16,7 @@
     "e2e": "playwright test",
     "seed": "tsx scripts/seed.ts",
     "make-admin": "tsx scripts/make-admin.ts",
-    "emulators": "firebase emulators:start --only firestore,auth,storage"
+    "emulators": "firebase emulators:start --only firestore,auth,storage --project demo-jlm"
   },
   "dependencies": {
     "firebase": "^13.4.0",

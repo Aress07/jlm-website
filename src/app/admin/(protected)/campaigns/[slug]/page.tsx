@@ -1,6 +1,6 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { getAdminSession } from "@/lib/security/admin-session";
+import { requireAdminPage } from "@/lib/security/require-role";
 import { campaignSchema } from "@/lib/validation/schemas";
 import { Card } from "@/components/ui/Card";
 import { CampaignForm } from "@/components/admin/CampaignForm";
@@ -11,9 +11,7 @@ export default async function EditCampaignPage({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const session = await getAdminSession();
-  if (session?.role !== "admin") redirect("/admin");
-
+  await requireAdminPage();
   const { slug } = await params;
   const doc = await getAdminDb().collection("campaigns").doc(slug).get();
   if (!doc.exists) notFound();

@@ -1,13 +1,10 @@
-import { redirect } from "next/navigation";
-import { getAdminSession } from "@/lib/security/admin-session";
+import { requireAdminPage } from "@/lib/security/require-role";
 import { Card } from "@/components/ui/Card";
 import { CampaignForm } from "@/components/admin/CampaignForm";
 import { createCampaign } from "../actions";
 
 export default async function NewCampaignPage() {
-  const session = await getAdminSession();
-  if (session?.role !== "admin") redirect("/admin");
-
+  await requireAdminPage();
   return (
     <div>
       <h1 className="mb-6 text-2xl font-bold">Nouvelle campagne</h1>

@@ -1,7 +1,8 @@
 import { getAdminDb } from "@/lib/firebase/admin";
 import { projectSchema } from "@/lib/validation/schemas";
 import { Card } from "@/components/ui/Card";
-import { Button, LinkButton } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
+import { AdminLinkButton } from "@/components/admin/AdminLinkButton";
 import { ConfirmSubmitButton } from "@/components/admin/ConfirmSubmitButton";
 import { deleteProject, setProjectPublished } from "./actions";
 
@@ -19,9 +20,9 @@ export default async function AdminProjectsPage() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">Projets</h1>
-        <LinkButton href="/admin/projects/new" size="sm">
+        <AdminLinkButton href="/admin/projects/new" size="sm">
           Nouveau projet
-        </LinkButton>
+        </AdminLinkButton>
       </div>
 
       <Card className="overflow-x-auto">
@@ -46,13 +47,13 @@ export default async function AdminProjectsPage() {
                 </td>
                 <td className="p-2">
                   <div className="flex flex-wrap gap-2">
-                    <LinkButton
+                    <AdminLinkButton
                       href={`/admin/projects/${project.slug}`}
                       size="sm"
                       variant="secondary"
                     >
                       Modifier
-                    </LinkButton>
+                    </AdminLinkButton>
                     <form
                       action={setProjectPublished.bind(
                         null,

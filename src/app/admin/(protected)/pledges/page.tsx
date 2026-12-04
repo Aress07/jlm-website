@@ -1,6 +1,5 @@
-import { redirect } from "next/navigation";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { getAdminSession } from "@/lib/security/admin-session";
+import { requireAdminPage } from "@/lib/security/require-role";
 import { pledgeSchema } from "@/lib/validation/schemas";
 import { setPledgeStatus } from "@/app/admin/(protected)/pledges/actions";
 import { Card } from "@/components/ui/Card";
@@ -18,10 +17,7 @@ export default async function AdminPledgesPage({
 }: {
   searchParams: Promise<{ status?: string; campaign?: string }>;
 }) {
-  const session = await getAdminSession();
-  if (session?.role !== "admin") {
-    redirect("/admin");
-  }
+  await requireAdminPage();
 
   const { status, campaign } = await searchParams;
   const db = getAdminDb();

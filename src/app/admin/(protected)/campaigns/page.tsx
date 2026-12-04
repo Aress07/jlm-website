@@ -1,17 +1,14 @@
-import { redirect } from "next/navigation";
 import { getAdminDb } from "@/lib/firebase/admin";
-import { getAdminSession } from "@/lib/security/admin-session";
+import { requireAdminPage } from "@/lib/security/require-role";
 import { campaignSchema } from "@/lib/validation/schemas";
 import { Card } from "@/components/ui/Card";
-import { Button, LinkButton } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
+import { AdminLinkButton } from "@/components/admin/AdminLinkButton";
 import { ConfirmSubmitButton } from "@/components/admin/ConfirmSubmitButton";
 import { deleteCampaign, setCampaignPublished } from "./actions";
 
 export default async function AdminCampaignsPage() {
-  const session = await getAdminSession();
-  if (session?.role !== "admin") {
-    redirect("/admin");
-  }
+  await requireAdminPage();
 
   const snapshot = await getAdminDb()
     .collection("campaigns")
@@ -26,9 +23,9 @@ export default async function AdminCampaignsPage() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">Campagnes</h1>
-        <LinkButton href="/admin/campaigns/new" size="sm">
+        <AdminLinkButton href="/admin/campaigns/new" size="sm">
           Nouvelle campagne
-        </LinkButton>
+        </AdminLinkButton>
       </div>
 
       <Card className="overflow-x-auto">
@@ -57,13 +54,13 @@ export default async function AdminCampaignsPage() {
                 </td>
                 <td className="p-2">
                   <div className="flex flex-wrap gap-2">
-                    <LinkButton
+                    <AdminLinkButton
                       href={`/admin/campaigns/${campaign.slug}`}
                       size="sm"
                       variant="secondary"
                     >
                       Modifier
-                    </LinkButton>
+                    </AdminLinkButton>
                     <form
                       action={setCampaignPublished.bind(
                         null,

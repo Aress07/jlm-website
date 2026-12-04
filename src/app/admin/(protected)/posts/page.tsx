@@ -1,7 +1,8 @@
 import { getAdminDb } from "@/lib/firebase/admin";
 import { postSchema } from "@/lib/validation/schemas";
 import { Card } from "@/components/ui/Card";
-import { Button, LinkButton } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
+import { AdminLinkButton } from "@/components/admin/AdminLinkButton";
 import { ConfirmSubmitButton } from "@/components/admin/ConfirmSubmitButton";
 import { deletePost, setPostPublished } from "./actions";
 
@@ -19,9 +20,9 @@ export default async function AdminPostsPage() {
     <div>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-2xl font-bold">Actualités et annonces</h1>
-        <LinkButton href="/admin/posts/new" size="sm">
+        <AdminLinkButton href="/admin/posts/new" size="sm">
           Nouveau post
-        </LinkButton>
+        </AdminLinkButton>
       </div>
 
       <Card className="overflow-x-auto">
@@ -48,13 +49,13 @@ export default async function AdminPostsPage() {
                 </td>
                 <td className="p-2">
                   <div className="flex flex-wrap gap-2">
-                    <LinkButton
+                    <AdminLinkButton
                       href={`/admin/posts/${post.slug}`}
                       size="sm"
                       variant="secondary"
                     >
                       Modifier
-                    </LinkButton>
+                    </AdminLinkButton>
                     <form
                       action={setPostPublished.bind(
                         null,

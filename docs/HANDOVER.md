@@ -2,6 +2,29 @@
 
 Updated at every gate and whenever the PM role rotates (risk #13). Read this before picking up the project.
 
+## 2026-12-04: Phase 4 status and remaining work
+
+**Where we are.** Phase 4 (30 Nov to 18 Dec, Gate 4). `feat/gate3-remaining-modules` is level with `main`. The live prototype runs on Vercel in no-database mode (public site + Stripe test-mode card payments, admin shows "Phase 4"). No plan checkboxes are ticked (rule: tick only after merge and an AC shown with real data).
+
+**Decisions taken today** (see `docs/DECISIONS.md`, `docs/BACKLOG.md`):
+- Keep Next.js route handlers / Server Actions as the backend and Firestore as the database. No separate Express backend, no Postgres.
+- CI/CD pipeline (T2.12) dropped. Run `pnpm lint`, `pnpm lint:logical`, `pnpm typecheck`, `pnpm test`, `pnpm e2e` locally before each merge.
+- The live site **will** get a Firebase project in Phase 4, so admin work is worth doing. The user (Taha) is creating the project; steps given: Firestore (eur3/europe-west1), Auth email/password, Storage (flag it if Blaze is required), web app config → `NEXT_PUBLIC_FIREBASE_*`, service-account key → `FIREBASE_ADMIN_*` in Vercel and `.env.local` (never in chat or git). Next: deploy `firestore.rules`, `pnpm seed`, `pnpm make-admin`.
+
+**Done today:** board/admin user guide written in English as a Claude Doc: https://claude.ai/artifact/GZ3VNM1Zihe6cgSt3h38n5 (T4.6 manual, minus screenshots). It describes the admin as it is now; update it when admin features below ship. Found while writing it: bank-transfer "mark received" (`Reçu` button + `recomputeCampaignTotal`) already works in database mode.
+
+**Remaining development work, in order:**
+1. ~~403 screen for wrong-role access~~ **Done** (branch `feat/admin-403-screen`). Also fixed: 4 admin list pages crashed with "No intl context found", and `pnpm emulators` now pins `--project demo-jlm`. Opt-in test: `E2E_AUTH_EMULATOR_HOST=127.0.0.1:9099 pnpm e2e tests/e2e/admin-roles.spec.ts`. Run e2e on `pnpm build && pnpm start`, not `pnpm dev` (see DECISIONS).
+2. Image uploader with mandatory alt text (Firebase Storage), replacing URL fields.
+3. Real form fields instead of raw JSON for campaign `breakdown`, project `stats` / `leads`.
+4. CRUD for stats, flagship actions, team, partners, users (user creation + password reset from the admin, currently Firebase console only).
+5. Autosave and preview.
+6. Public site: Home "Latest news" + pinned announcement; per-page OG images (Arabic font); `BreadcrumbList` JSON-LD; JS budget (~158 KB vs 150 KB, replace next-intl `Link`); cookie-less analytics; Impact caravan map (blocked on content).
+
+**Remaining Phase 4 tasks (T4.1–T4.8):** cross-browser incl. iOS Safari; mobile/slow-3G + Lighthouse (never run); manual keyboard + screen-reader pass; security checklist (dependency audit, headers, form abuse, privacy review); production deploy (domain, DNS, analytics, uptime, backups, rollback); admin training session + guide screenshots; launch kit (announcement, QR flyer, ID card print files); closure (credentials to the board, lessons learned).
+
+**Blocked on the board (not code):** RIB/IBAN + reference convention (donations stay off); legal name, address, publication director; CNDP; contact email/phone/WhatsApp/socials; brand colours + vector logos; domain; photo consent; real campaign goals (demo campaign Ramadan 2027 must be unpublished before launch); native AR/EN review (236 UI keys + 149 French-only content fields); final texts from 9 project leads; GODEM TLS and Get a Plet 404; who holds each technical account.
+
 ## 2026-11-26: remaining Gate 3 modules built, Gate 3 pack assembled
 
 **Start with `docs/GATE3_PACK.md`.** It has module status, test numbers, content status, the risk review and the ordered demo-prep list for 27 Nov.

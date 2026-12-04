@@ -1,4 +1,5 @@
 import "server-only";
+import { forbidden, redirect } from "next/navigation";
 import {
   getAdminSession,
   type AdminSession,
@@ -25,5 +26,18 @@ export async function requireAdmin(): Promise<AdminSession> {
   if (session.role !== "admin") {
     throw new Error("Forbidden: admin role required");
   }
+  return session;
+}
+
+/**
+ * For admin-only pages (campaigns, pledges, settings). Signed-out visitors go
+ * to the login page; a signed-in editor gets the 403 screen
+ * (`src/app/admin/(protected)/forbidden.tsx`) instead of a silent redirect.
+ * Must be awaited in the page's render path: forbidden() works by throwing.
+ */
+export async function requireAdminPage(): Promise<AdminSession> {
+  const session = await getAdminSession();
+  if (!session) redirect("/admin/login");
+  if (session.role !== "admin") forbidden();
   return session;
 }

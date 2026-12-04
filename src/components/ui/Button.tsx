@@ -30,6 +30,15 @@ type ButtonProps = ComponentProps<"button"> & {
   loading?: boolean;
 };
 
+/** Shared button look, for link components outside the locale-aware site (admin). */
+export function buttonClassName({
+  variant = "primary",
+  size = "md",
+  className,
+}: { variant?: Variant; size?: Size; className?: string } = {}): string {
+  return cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
+}
+
 export function Button({
   variant = "primary",
   size = "md",

@@ -8,8 +8,11 @@ const nextConfig: NextConfig = {
   // match no route at all (multiple root layouts + a [locale] segment mean
   // there is no single layout to compose one from). Experimental in
   // Next 16 — see docs/DECISIONS.md.
+  // authInterrupts enables forbidden() + forbidden.tsx: an editor opening an
+  // admin-only page gets a real 403 screen instead of a silent redirect.
   experimental: {
     globalNotFound: true,
+    authInterrupts: true,
   },
   images: {
     formats: ["image/avif", "image/webp"],

@@ -2,6 +2,13 @@
 
 Updated at every gate and whenever the PM role rotates (risk #13). Read this before picking up the project.
 
+## 2026-12-11: post-closure check
+
+- **Deploy:** live site (`fork/main`, Vercel) matches local `main` (`17a1cea`). Smoke test: 14 routes in fr/ar/en, sitemap, robots and `/admin/login` all 200; CSP, HSTS and `X-Frame-Options` headers present. `origin` (`anicekarim06-commits/jlm-website`) is 38 commits behind and is not what Vercel deploys.
+- **Home LCP:** local Lighthouse 12 (mobile, live `/fr`). The only run on an unloaded machine (benchmark index 2273): score 0.97, LCP 2.5 s, CLS 0, TBT 90 ms, so the budget is met. Five later runs were on a throttled CPU (index ~520) and are not valid. The LCP element is the hero photo; 56 % of its LCP is render delay. The PageSpeed Insights API was over its anonymous daily quota; confirm there when it resets.
+- **Firebase:** still not connected. The Firebase CLI is not logged in and `.env.local` only has emulator values. Next steps: `firebase login`, create the project, then follow the 2026-12-04 entry below.
+- Deleted the stale local branches `feat/admin-payments` and `fix/admin-no-database` (their work is on `main` in a newer form).
+
 ## 2026-12-04 (end of day): Phase 4 closed as a prototype
 
 **Read `docs/CLOSURE.md` first**: what was delivered, the handover checklist, lessons learned and the items that need people. Test results and how to re-run them are in `docs/PHASE4_QA.md`; the announcement texts and QR codes in `docs/LAUNCH_KIT.md`.

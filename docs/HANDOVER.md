@@ -2,6 +2,16 @@
 
 Updated at every gate and whenever the PM role rotates (risk #13). Read this before picking up the project.
 
+## 2026-12-16 (evening): backend live, site in database mode
+
+- **Live:** https://jlm-website-lilac.vercel.app now reads Firestore (`jlm-website-41b37`, Spark). Admin login works, the "Phase 4 / no database" notice is gone, all 78 sitemap URLs return 200, security headers present. Lighthouse mobile (live, unloaded run): `/fr` perf 1.0, LCP 1.3 s, TBT 70 ms; `/ar` perf 0.99, LCP 1.3 s; accessibility 1.0 on both.
+- **Done:** rules and 3 pledge indexes deployed; real DB seeded; first admin granted; 50 public e2e + 11 admin e2e green against the real project; Stripe test card pledge marked `received` by the live webhook (endpoint registered on the "taha sandbox" account for the live URL); French guide PDF built (`docs/handover/`, git-ignored, see DECISIONS).
+- **Bug found and fixed on Vercel:** `firebase-admin/auth` crashed with `ERR_REQUIRE_ESM` (jwks-rsa 4 needs ESM-only jose 6), so every Firestore read returned null and content pages 404ed. Fixed with a `jwks-rsa ^3.2.0` override in `pnpm-workspace.yaml`. Not caused by the Node version (project Node was also set to 24.x).
+- **Pitfall:** `vercel link --project <wrong name>` silently CREATES a new project. The real project is `jlm-website` (domain `jlm-website-lilac.vercel.app`). An empty stray project `jlm-website-lilac` was created by mistake and still needs deleting from the Vercel dashboard (the CLI wants a human to confirm). `vercel link` also appends `VERCEL_OIDC_TOKEN` to `.env.local`.
+- **Donations are OFF** (`donationsEnabled=false`): the bank fields are still `TODO(board)`. The Settings form refuses to save until real values exist. The demo campaign is published; test pledges were deleted.
+- **Not done:** preview-deployment env vars (production only), Cloudflare Turnstile, SMTP, numbered callouts on the guide screenshots, `test:rules` and the other four Playwright browser projects, manual pass of every admin screen in Arabic. `origin` untouched.
+- **Local dev:** `.env.local` still holds the emulator setup. For production-mode checks move it aside and use `.env.production.local` (see `docs/BACKEND_SETUP_RUNBOOK.md`).
+
 ## 2026-12-16: Firebase project created, deployment partly done
 
 - **Done (console):** Firebase project `jlm-website-41b37` (Spark, Analytics and Gemini off), Firestore eur3 production mode, Email/Password auth, authorised domain `jlm-website-lilac.vercel.app`, web app, first admin user. Secrets are in `Desktop\jlm-secrets\CREDENTIALS.md` (outside the repo).

@@ -2,6 +2,13 @@
 
 Updated at every gate and whenever the PM role rotates (risk #13). Read this before picking up the project.
 
+## 2026-12-16: Firebase project created, deployment partly done
+
+- **Done (console):** Firebase project `jlm-website-41b37` (Spark, Analytics and Gemini off), Firestore eur3 production mode, Email/Password auth, authorised domain `jlm-website-lilac.vercel.app`, web app, first admin user. Secrets are in `Desktop\jlm-secrets\CREDENTIALS.md` (outside the repo).
+- **Done (repo, uncommitted):** `.firebaserc`, `firestore.indexes.json` (the 3 pledge composite indexes the emulator does not enforce), `firebase.json` reference, `scripts/make-prod-env.mjs`.
+- **Blocked:** the cloud sandbox that ran this can only reach npm and GitHub, so rules/indexes deploy, seeding, `make-admin`, local QA, Vercel env, Stripe webhook and the PDF were not run. Exact steps: `docs/BACKEND_SETUP_RUNBOOK.md`.
+- An unused empty project `jlm-ensam-staging` already existed in the same Google account (left untouched).
+
 ## 2026-12-11: post-closure check
 
 - **Deploy:** live site (`fork/main`, Vercel) matches local `main` (`17a1cea`). Smoke test: 14 routes in fr/ar/en, sitemap, robots and `/admin/login` all 200; CSP, HSTS and `X-Frame-Options` headers present. `origin` (`anicekarim06-commits/jlm-website`) is 38 commits behind and is not what Vercel deploys.

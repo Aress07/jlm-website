@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Guide d'utilisation du site JLM</title>
+<style>
+@page { size: A4; margin: 18mm 16mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.5; color: #1b1b1b; }
+h1 { font-size: 26pt; margin: 0 0 4mm; } h2 { font-size: 17pt; border-bottom: 2px solid #1f6f5c; padding-bottom: 2mm; margin-top: 10mm; page-break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 6mm 0 2mm; page-break-after: avoid; }
+img { width: 100%; border: 1px solid #ccc; border-radius: 4px; margin: 3mm 0; page-break-inside: avoid; }
+img.m { width: 38%; } .row { display: flex; gap: 6mm; } .row figure { margin: 0; flex: 1; text-align: center; }
+figcaption, .cap { font-size: 9pt; color: #555; text-align: center; margin-top: -1mm; }
+.box { border-left: 4px solid #1f6f5c; background: #eef6f3; padding: 3mm 4mm; margin: 4mm 0; page-break-inside: avoid; }
+.warn { border-left-color: #b3261e; background: #fbeceb; }
+table { border-collapse: collapse; width: 100%; margin: 3mm 0; } td, th { border: 1px solid #ccc; padding: 2mm 3mm; text-align: left; vertical-align: top; font-size: 10pt; } th { background: #f2f2f2; }
+.cover { text-align: center; padding-top: 50mm; page-break-after: always; } .cover p { font-size: 13pt; }
+.toc li { margin: 1mm 0; } code { background: #f2f2f2; padding: 0 1mm; }
+section { page-break-before: auto; }
+</style></head><body>
+
+<div class="cover">
+<h1>Guide d'utilisation du site JLM</h1>
+<p><strong>JLM ENSAM Casablanca</strong><br>Gérer le site depuis le panneau d'administration</p>
+<p>Version du 16 décembre 2026 · Prototype gratuit (phase de démonstration)</p>
+<p style="margin-top:20mm">Site : <strong>https://jlm-website-lilac.vercel.app</strong><br>Administration : <strong>https://jlm-website-lilac.vercel.app/admin</strong></p>
+<p class="cap">Les captures d'écran viennent d'une copie de test. Aucune donnée de donateur réelle n'y figure.</p>
+</div>
+
+<h2>Sommaire</h2>
+<ol class="toc">
+<li>Présentation du site et à qui s'adresser</li><li>Se connecter, rôles et mot de passe</li><li>Actualités et annonces (« événements »)</li><li>Campagnes de collecte</li>
+<li>Projets, plateformes, chiffres d'impact, actions phares, partenaires</li><li>Paiements par carte (« ajouter la carte »)</li><li>Promesses de don</li><li>Réglages</li>
+<li>Utilisateurs</li><li>Écrire en trois langues</li><li>À ne pas faire, limites du plan gratuit, comptes</li><li>Dépannage et questions fréquentes</li></ol>
+
+<h2>1. Présentation du site</h2>
+<p>Le site présente l'association, ses projets, son impact et permet de faire un don. Il existe en <strong>français</strong> (langue par défaut), en <strong>arabe</strong> (écrit de droite à gauche) et en <strong>anglais</strong>. Le contenu se modifie depuis l'administration : il n'y a rien à programmer.</p>
+<div class="row"><figure><img src="screenshots/16-home-fr.png"><figcaption>Page d'accueil (français)</figcaption></figure><figure><img src="screenshots/18-home-ar.png"><figcaption>Page d'accueil (arabe, de droite à gauche)</figcaption></figure></div>
+<div class="box"><strong>Qui appeler ?</strong> Responsable du site : <em>à compléter par le bureau</em>. Responsable du compte Stripe : <em>à compléter</em>. Trésorier : <em>à compléter</em>.</div>
+<div class="box"><strong>Campagne de démonstration.</strong> La campagne « Paniers alimentaires Ramadan 2027 (démonstration) » sert d'exemple. Son objectif et ses dates sont illustratifs. Dépubliez-la avant le vrai lancement (voir la section 4).</div>
+
+<h2>2. Se connecter, rôles et mot de passe</h2>
+<p>Allez sur <code>/admin</code>, saisissez votre email et votre mot de passe, puis cliquez sur « Se connecter ». « Se déconnecter » se trouve en haut du menu.</p>
+<img src="screenshots/01-login.png"><p class="cap">Page de connexion</p>
+<table><tr><th>Rôle</th><th>Peut faire</th></tr>
+<tr><td>Éditeur</td><td>Actualités, projets, plateformes, chiffres d'impact.</td></tr>
+<tr><td>Administrateur</td><td>Tout, y compris campagnes, dons, paiements, réglages et comptes utilisateurs.</td></tr></table>
+<div class="box"><strong>Mot de passe oublié ?</strong> Il n'y a pas de bouton « mot de passe oublié » dans l'administration. Un administrateur supprime le compte concerné puis le recrée (section 9) : la personne reçoit un lien pour choisir un nouveau mot de passe.</div>
+<div class="box warn"><strong>Un compte par personne</strong>, jamais partagé. Si une personne quitte le bureau, retirez son accès le jour même.</div>
+<h3>Le tableau de bord</h3>
+<img src="screenshots/02-dashboard.png"><p class="cap">Tableau de bord : nombre de brouillons et de promesses de don à confirmer. Le menu de gauche donne accès à toutes les rubriques.</p>
+
+<h2>3. Actualités et annonces</h2>
+<p>Il n'y a pas de rubrique « événements » séparée : <strong>un événement s'annonce comme une actualité ou une annonce</strong>. Les types disponibles sont : Actualité, Annonce, Publicité (sponsorisé), Appel à bénévoles, Rapport.</p>
+<img src="screenshots/03-posts.png"><p class="cap">Liste des publications</p>
+<h3>Créer une publication</h3>
+<ol><li>Menu « Actualités », puis « Nouveau post ».</li><li>Renseignez le <strong>slug</strong> (identifiant dans l'adresse : minuscules, chiffres et tirets), le type, le titre, l'extrait et le contenu. Chaque champ existe en FR, AR et EN.</li>
+<li>Ajoutez une image de couverture (adresse https d'une image), des tags et la date de publication.</li>
+<li><strong>Épingler en haut</strong> fait apparaître l'annonce en tête de l'accueil. La <strong>date d'expiration</strong> la retire automatiquement.</li>
+<li>Cliquez sur « Créer ». La publication est d'abord un brouillon.</li></ol>
+<img src="screenshots/04-post-new.png"><p class="cap">Formulaire d'une nouvelle publication</p>
+<h3>Aperçu, publier, dépublier</h3>
+<p>Dans la liste, « Aperçu » montre la page telle que les visiteurs la verront, dans chaque langue. « Publier » la met en ligne en moins d'une minute, « Dépublier » la retire sans la supprimer. Un formulaire non enregistré est proposé de nouveau si vous rechargez la page.</p>
+
+<h2>4. Campagnes de collecte</h2>
+<p>Une campagne a un objectif en dirhams, des dates, un budget détaillé et un texte dans les trois langues. La campagne publiée apparaît sur la page « Faire un don » et sur l'accueil.</p>
+<img src="screenshots/05-campaigns.png"><p class="cap">Liste des campagnes : objectif, montant reçu, statut</p>
+<img src="screenshots/06-campaign-new.png"><p class="cap">Nouvelle campagne</p>
+<ol><li>« Nouvelle campagne », puis remplissez le slug, le type, les textes, l'objectif et les dates.</li><li>« Répartition du budget » : cliquez sur « Ajouter un poste » pour chaque ligne de dépense (par exemple « 76 paniers »).</li>
+<li>Cochez « Accepter les dons en nature » ou « Mettre en avant » si besoin.</li><li>Enregistrez, vérifiez la page publique, puis « Publier ».</li></ol>
+<img src="screenshots/17-donate-fr.png"><p class="cap">La page publique d'une campagne</p>
+<div class="box warn">Le montant reçu se met à jour tout seul à partir des promesses reçues. Ne le modifiez pas à la main.</div>
+
+<h2>5. Projets, plateformes, chiffres, actions phares, partenaires</h2>
+<p>Ces rubriques fonctionnent toutes de la même façon : une liste, un bouton « Nouveau… », puis « Modifier », « Publier / Dépublier » et « Supprimer » sur chaque ligne.</p>
+<table><tr><th>Rubrique</th><th>À savoir</th></tr>
+<tr><td>Projets</td><td>Un projet appartient à un pôle (solidarité, environnement…). L'ordre contrôle l'affichage.</td></tr>
+<tr><td>Plateformes</td><td>Les sites externes liés à un projet (jeux, quiz, échange de livres…).</td></tr>
+<tr><td>Chiffres d'impact</td><td>Chaque chiffre doit citer sa <strong>source</strong> et sa date. Sans source, ne le publiez pas.</td></tr>
+<tr><td>Actions phares</td><td>Les grandes actions de l'année et le montant investi. Affichées sur l'accueil et la page Impact.</td></tr>
+<tr><td>Partenaires</td><td>N'ajouter un partenaire qu'avec son accord écrit.</td></tr></table>
+<img src="screenshots/07-projects.png"><p class="cap">Projets</p>
+<div class="row"><figure><img src="screenshots/09-stats.png"><figcaption>Chiffres d'impact</figcaption></figure><figure><img src="screenshots/10-flagship.png"><figcaption>Actions phares</figcaption></figure></div>
+<div class="box warn"><strong>Personnes et images.</strong> Une personne montrée par son nom ou son visage doit avoir donné son accord avant publication. Pour les mineurs : pas de nom complet, images non identifiantes.</div>
+
+<h2>6. Paiements par carte (« ajouter la carte »)</h2>
+<div class="box"><strong>L'association ne stocke aucune carte bancaire.</strong> Le donateur paie sur la page sécurisée de <strong>Stripe</strong>. Ce que l'équipe « ajoute » est le lien entre le site et son compte Stripe : deux clés et un webhook.</div>
+<img src="screenshots/13-payments.png"><p class="cap">Rubrique « Paiements » : état du paiement par carte, clé enregistrée (masquée), webhook, devise</p>
+<h3>Mode test et mode réel</h3>
+<p>Le site fonctionne <strong>uniquement en mode test</strong> : aucune vraie somme n'est débitée et les clés de production (<code>sk_live</code>) sont refusées. Pour essayer, payez avec la carte de test <code>4242 4242 4242 4242</code>, une date future et un code à 3 chiffres. Passer en mode réel demande un compte Stripe vérifié par l'association : c'est hors du périmètre de ce prototype gratuit.</p>
+<h3>Brancher le compte Stripe de l'équipe (mode test)</h3>
+<ol><li>Connectez-vous à Stripe, mode test, section « Développeurs » : copiez la <strong>clé secrète de test</strong>.</li>
+<li>Rubrique « Paiements » du site : cochez « Proposer le paiement par carte aux donateurs », choisissez « Stripe », collez la clé.</li>
+<li>Dans Stripe, ajoutez un <strong>webhook</strong> vers <code>https://jlm-website-lilac.vercel.app/api/webhooks/stripe</code> pour l'événement <code>checkout.session.completed</code>. Collez son « secret de signature » (<code>whsec_…</code>) dans le site.</li>
+<li>« Enregistrer », puis « Tester la connexion ». Les clés ne sont plus jamais réaffichées en entier.</li></ol>
+<p>Le prototype est déjà relié au compte de test « taha sandbox ». La source indique si les clés viennent de cette page ou des variables de l'hébergeur (les réglages de la page l'emportent).</p>
+
+<h2>7. Promesses de don</h2>
+<p>Chaque don (virement ou carte) crée une promesse avec une référence du type <code>JLM-2026-XXXX</code>. Le donateur doit l'indiquer dans le libellé de son virement.</p>
+<img src="screenshots/12-pledges.png"><p class="cap">Liste des promesses : référence, campagne, montant, mode, statut</p>
+<ul><li><strong>Carte</strong> : passe automatiquement à « received » (reçue) quand Stripe confirme le paiement.</li>
+<li><strong>Virement</strong> : le trésorier vérifie le relevé bancaire, puis marque la promesse comme reçue. Le total de la campagne monte alors.</li>
+<li>« Exporter en CSV » télécharge la liste pour Excel. Ce fichier contient des données personnelles : ne le partagez pas.</li>
+<li>Les filtres par statut et par campagne servent à retrouver une promesse.</li></ul>
+
+<h2>8. Réglages</h2>
+<img src="screenshots/14-settings.png"><p class="cap">Réglages : contact, réseaux sociaux, coordonnées bancaires, interrupteurs</p>
+<ul><li><strong>Contact et réseaux sociaux</strong> : email, téléphone, WhatsApp, adresse, liens.</li>
+<li><strong>Coordonnées bancaires</strong> : titulaire, banque, RIB. Elles sont montrées aux donateurs qui choisissent le virement. Ne mettez que le RIB confirmé par le trésorier.</li>
+<li><strong>Activer les dons en ligne</strong> : interrupteur général. Tant que les coordonnées sont des « TODO », l'enregistrement du formulaire est refusé : c'est voulu.</li>
+<li><strong>Ouvrir le formulaire « Nous rejoindre »</strong> : ouvre ou ferme les adhésions.</li></ul>
+
+<h2>9. Utilisateurs</h2>
+<img src="screenshots/15-users.png"><p class="cap">Liste des comptes et formulaire « Ajouter un utilisateur »</p>
+<ol><li><strong>Ajouter</strong> : email + rôle (Éditeur ou Administrateur). La personne reçoit un lien pour choisir son mot de passe.</li>
+<li><strong>Changer de rôle</strong> ou <strong>désactiver</strong> : sur la ligne de la personne.</li>
+<li><strong>Retirer l'accès</strong> : « Supprimer ». Vous ne pouvez pas modifier ni supprimer votre propre compte.</li></ol>
+
+<h2>10. Écrire en trois langues</h2>
+<ul><li>Écrivez d'abord en français, puis en arabe, puis en anglais.</li>
+<li>Si une traduction manque, publiez quand même : le visiteur voit le texte français avec la mention <strong>« Traduction en cours »</strong>.</li>
+<li>L'arabe s'écrit de droite à gauche ; saisissez-le directement dans les champs « AR », le site gère le sens. Ne justifiez pas le texte et n'espacez pas les lettres.</li>
+<li>Avant de publier, regardez toujours la page en français <strong>et</strong> en arabe.</li></ul>
+
+<h2>11. À ne pas faire, limites, comptes</h2>
+<div class="box warn"><ul><li>Ne publiez jamais un chiffre sans source.</li><li>Ne mettez pas un RIB non confirmé.</li><li>Ne partagez jamais un mot de passe, une clé Stripe ni le fichier CSV.</li><li>Ne passez jamais Stripe en mode réel sans décision du bureau.</li></ul></div>
+<h3>Limites du plan gratuit</h3>
+<table><tr><th>Service</th><th>Limite</th></tr>
+<tr><td>Hébergement Vercel (Hobby)</td><td>Adresse en <code>.vercel.app</code>, pas de nom de domaine propre ; usage non commercial. Une association devra vérifier les conditions avant un lancement officiel.</td></tr>
+<tr><td>Base Firebase (Spark)</td><td>Environ 50 000 lectures et 20 000 écritures par jour : très au-dessus du trafic d'un prototype. Pas de sauvegardes automatiques, pas de stockage de fichiers : les images se référencent par adresse.</td></tr>
+<tr><td>Stripe</td><td>Mode test uniquement.</td></tr>
+<tr><td>Emails</td><td>Aucun serveur d'envoi n'est branché : les notifications au bureau sont seulement journalisées.</td></tr></table>
+<h3>Qui détient quoi</h3>
+<table><tr><th>Compte</th><th>Titulaire actuel</th><th>À faire</th></tr>
+<tr><td>Firebase (base et connexion)</td><td>Compte Google de l'étudiant qui a monté le prototype</td><td>Ajouter un compte Google du bureau comme second propriétaire</td></tr>
+<tr><td>Vercel (hébergement)</td><td>Compte « aress07 »</td><td>Transférer ou ajouter un membre du bureau</td></tr>
+<tr><td>Stripe (test)</td><td>Compte bac à sable « taha sandbox »</td><td>Le bureau crée son propre compte Stripe</td></tr>
+<tr><td>Code source (GitHub)</td><td>Dépôt « Aress07/jlm-website »</td><td>Transférer à l'organisation de l'association</td></tr></table>
+<p class="cap">Les mots de passe ne figurent pas dans ce document. Ils sont dans un fichier à déplacer vers un gestionnaire de mots de passe.</p>
+
+<h2>12. Dépannage et questions fréquentes</h2>
+<table><tr><th>Problème</th><th>Solution</th></tr>
+<tr><td>« Email ou mot de passe incorrect »</td><td>Vérifiez la saisie ; sinon demandez à un administrateur de recréer le compte.</td></tr>
+<tr><td>Je vois « Accès refusé » sur une page</td><td>Votre rôle est Éditeur ; la page est réservée aux administrateurs.</td></tr>
+<tr><td>Ma publication n'apparaît pas</td><td>Elle est peut-être encore en brouillon (cliquez sur « Publier »), ou sa date de publication est dans le futur. Attendez une minute et rechargez.</td></tr>
+<tr><td>Le formulaire me renvoie une erreur</td><td>Lisez le message en rouge : le slug doit être en minuscules et tirets, les champs obligatoires remplis. Ce que vous avez saisi est conservé.</td></tr>
+<tr><td>Un paiement par carte reste « pledged »</td><td>Le webhook Stripe n'est pas branché ou son secret est faux (section 6).</td></tr>
+<tr><td>Le bouton de don n'apparaît pas</td><td>« Activer les dons en ligne » est désactivé dans les Réglages, ou la campagne n'est pas publiée.</td></tr>
+<tr><td>Une page est en français alors que j'ai choisi l'arabe</td><td>La traduction n'a pas été saisie : voir « Traduction en cours ».</td></tr>
+<tr><td>La page d'une liste affiche une erreur</td><td>Rechargez ; si cela persiste, prévenez le responsable du site avec l'heure et la page.</td></tr></table>
+<h3>Mobile</h3>
+<div class="row"><figure><img class="m" style="width:70%" src="screenshots/m1-home.png"><figcaption>Accueil sur téléphone</figcaption></figure><figure><img class="m" style="width:70%" src="screenshots/m2-donate.png"><figcaption>Page de don sur téléphone</figcaption></figure></div>
+</body></html>

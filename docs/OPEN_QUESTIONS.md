@@ -47,3 +47,11 @@ Re-run before the 20 and 24 Nov checkpoints per the day-by-day plan.
 ## TODO(board) markers in the codebase
 
 Grep for `TODO(board)` to find every in-code placeholder; each one should also have a matching line above or be added here if new.
+
+## Added 2026-12-16 (deployment)
+
+- **Treasurer-confirmed RIB, holder and bank** are still `TODO(board)` in Firestore `settings/site`. Donations stay switched off until the board enters them in Admin > Réglages.
+- **Second owner of the Firebase project, Vercel project and GitHub repo** (a board account): needed so the board does not depend on one student's account.
+- **Demo campaign "Ramadan 2027 (démonstration)"** is published on the prototype. Unpublish it before the real launch.
+- **Arabic and English labels of the impact figures** are still French (seed content), so the Arabic home page shows some French labels.
+- **Vercel Hobby is non-commercial**: the board should check the terms before an official launch with a custom domain.

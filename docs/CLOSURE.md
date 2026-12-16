@@ -64,3 +64,14 @@ Credentials are handed over in person or through a password manager, never in th
 | --- | --- | --- | --- |
 | Board (president or delegate) | | | |
 | Project lead | | | |
+
+## Update 2026-12-16: accounts now exist
+
+| Account | Owner (email only, passwords are in the private credentials file) | Notes |
+|---|---|---|
+| Firebase `jlm-website-41b37` (Spark) | taha.mahha21@gmail.com | add a board account as second Owner |
+| Vercel `jlm-website-lilac` (Hobby) | aress07 (taha.mahha21@gmail.com) | deploys from GitHub `Aress07/jlm-website` main |
+| Stripe test sandbox "taha sandbox" | taha.mahha21@gmail.com | test mode only |
+| First site admin | taha.mahha21@gmail.com | Firebase email/password, role `admin` |
+
+French team guide: `docs/handover/guide.html` (PDF built with `node scripts/build-handover-pdf.mjs`).

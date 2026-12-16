@@ -45,3 +45,7 @@ next-env.d.ts
 # Playwright output
 /test-results/
 /playwright-report/
+
+# Handover guide: screenshots and PDF show the admin email, keep out of the public repo
+docs/handover/screenshots/
+docs/handover/*.pdf

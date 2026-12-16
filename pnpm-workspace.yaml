@@ -14,3 +14,6 @@ allowBuilds:
 overrides:
   "@grpc/grpc-js@<1.13.6": ">=1.13.6 <1.14.0"
   "websocket-driver@<0.8.2": "^0.8.2"
+  # Vercel cannot require() the ESM-only jose 6 that jwks-rsa 4 pulls in
+  # (ERR_REQUIRE_ESM in firebase-admin/auth). jwks-rsa 3 uses jose 4 (CJS).
+  "jwks-rsa": "^3.2.0"

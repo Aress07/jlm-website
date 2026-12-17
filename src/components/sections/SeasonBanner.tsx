@@ -4,7 +4,7 @@ import { resolveLocalized, type AppLocale } from "@/lib/content/locale";
 import { Container } from "@/components/ui/Container";
 import { LinkButton } from "@/components/ui/Button";
 import { ProgressBar } from "@/components/donate/ProgressBar";
-import { fallbackAttrs } from "@/components/ui/FallbackNote";
+import { fallbackAttrs } from "@/components/ui/fallbackAttrs";
 
 /**
  * Home blueprint #2 (master plan 7.7): the active campaign, its progress and

@@ -2,10 +2,20 @@
   {
     "slug": "smarted",
     "poleSlug": "solidarity",
-    "name": { "fr": "SmartED" },
-    "tagline": { "fr": "L'éducation par la technologie, le jeu, l'expérience" },
+    "name": {
+      "fr": "SmartED",
+      "en": "SmartED",
+      "ar": "SmartED"
+    },
+    "tagline": {
+      "fr": "L'éducation par la technologie, le jeu, l'expérience",
+      "en": "Education through technology, play and experience",
+      "ar": "التعليم عبر التكنولوجيا واللعب والتجربة"
+    },
     "description": {
-      "fr": "Caravane scientifique, ateliers numériques, contenus pédagogiques et équipement offerts aux écoles rurales."
+      "fr": "Caravane scientifique, ateliers numériques, contenus pédagogiques et équipement offerts aux écoles rurales.",
+      "en": "A science caravan, digital workshops, teaching content and equipment donated to rural schools.",
+      "ar": "قافلة علمية، ورشات رقمية، محتوى تعليمي ومعدات تُقدَّم للمدارس القروية."
     },
     "logo": "/images/projects/smarted.webp",
     "gallery": [],
@@ -13,61 +23,121 @@
       {
         "key": "children-this-year",
         "value": 1160,
-        "label": { "fr": "enfants cette année" }
+        "label": {
+          "fr": "enfants cette année",
+          "en": "children this year",
+          "ar": "طفلًا هذه السنة"
+        }
       },
       {
         "key": "children-since-creation",
         "value": 3900,
-        "label": { "fr": "enfants depuis la création (environ)" }
+        "label": {
+          "fr": "enfants depuis la création (environ)",
+          "en": "children since the start (approx.)",
+          "ar": "طفلًا منذ التأسيس (تقريبًا)"
+        }
       },
       {
         "key": "caravan-visitors",
         "value": 17000,
-        "label": { "fr": "visiteurs de la caravane (plus de)" }
+        "label": {
+          "fr": "visiteurs de la caravane (plus de)",
+          "en": "caravan visitors (more than)",
+          "ar": "زائرًا للقافلة (أكثر من)"
+        }
       },
       {
         "key": "stand-children",
         "value": 900,
-        "label": { "fr": "enfants aux stands" }
+        "label": {
+          "fr": "enfants aux stands",
+          "en": "children at the stands",
+          "ar": "طفلًا في الأروقة"
+        }
       },
       {
         "key": "orphanage-children",
         "value": 180,
-        "label": { "fr": "enfants d'un orphelinat" }
+        "label": {
+          "fr": "enfants d'un orphelinat",
+          "en": "children from an orphanage",
+          "ar": "طفلًا من دار للأيتام"
+        }
       },
       {
         "key": "dar-taliba-girls",
         "value": 80,
-        "label": { "fr": "filles de Dar Taliba" }
+        "label": {
+          "fr": "filles de Dar Taliba",
+          "en": "girls from Dar Taliba",
+          "ar": "فتاة من دار الطالبة"
+        }
       },
       {
         "key": "training-hours",
         "value": 60,
-        "unit": { "fr": "h" },
-        "label": { "fr": "de formation numérique" }
+        "unit": {
+          "fr": "h",
+          "en": "h",
+          "ar": "ساعة"
+        },
+        "label": {
+          "fr": "de formation numérique",
+          "en": "of digital training",
+          "ar": "من التكوين الرقمي"
+        }
       },
       {
         "key": "computers-donated",
         "value": 25,
-        "label": { "fr": "ordinateurs offerts" }
+        "label": {
+          "fr": "ordinateurs offerts",
+          "en": "computers donated",
+          "ar": "حاسوبًا مُهدى"
+        }
       },
       {
         "key": "km-traveled",
         "value": 1700,
-        "unit": { "fr": "km" },
-        "label": { "fr": "parcourus (environ)" }
+        "unit": {
+          "fr": "km",
+          "en": "km",
+          "ar": "كلم"
+        },
+        "label": {
+          "fr": "parcourus (environ)",
+          "en": "travelled (approx.)",
+          "ar": "مقطوعة (تقريبًا)"
+        }
       },
       {
         "key": "budget-mad",
         "value": 115000,
-        "unit": { "fr": "DH" },
-        "label": { "fr": "mobilisés" }
+        "unit": {
+          "fr": "DH",
+          "en": "DH",
+          "ar": "درهم"
+        },
+        "label": {
+          "fr": "mobilisés",
+          "en": "raised",
+          "ar": "معبّأة"
+        }
       },
       {
         "key": "teaching-content-hours",
         "value": 480,
-        "unit": { "fr": "h" },
-        "label": { "fr": "de contenu pédagogique (plus de)" }
+        "unit": {
+          "fr": "h",
+          "en": "h",
+          "ar": "ساعة"
+        },
+        "label": {
+          "fr": "de contenu pédagogique (plus de)",
+          "en": "of teaching content (more than)",
+          "ar": "من المحتوى التعليمي (أكثر من)"
+        }
       }
     ],
     "platformIds": ["marche-verte", "quiz-maroc", "patrimoine-maroc"],
@@ -77,10 +147,20 @@
   {
     "slug": "godem",
     "poleSlug": "solidarity",
-    "name": { "fr": "GODEM" },
-    "tagline": { "fr": "Le tuteur d'orientation des jeunes Marocains" },
+    "name": {
+      "fr": "GODEM",
+      "en": "GODEM",
+      "ar": "GODEM"
+    },
+    "tagline": {
+      "fr": "Le tuteur d'orientation des jeunes Marocains",
+      "en": "The guidance mentor for young Moroccans",
+      "ar": "مرشد التوجيه للشباب المغربي"
+    },
     "description": {
-      "fr": "De l'information de masse au conseil individuel : stands, consulting privé, suivi WhatsApp et une plateforme d'orientation ouverte jour et nuit."
+      "fr": "De l'information de masse au conseil individuel : stands, consulting privé, suivi WhatsApp et une plateforme d'orientation ouverte jour et nuit.",
+      "en": "From information for everyone to one-to-one advice: stands, private consulting, WhatsApp follow-up and a guidance platform open day and night.",
+      "ar": "من الإعلام الموجّه للجميع إلى الاستشارة الفردية: أروقة، استشارات خاصة، مواكبة عبر واتساب ومنصة توجيه مفتوحة ليلًا ونهارًا."
     },
     "logo": "/images/projects/godem.webp",
     "gallery": [],
@@ -88,45 +168,79 @@
       {
         "key": "young-people-supported",
         "value": 3500,
-        "label": { "fr": "jeunes accompagnés (environ)" }
+        "label": {
+          "fr": "jeunes accompagnés (environ)",
+          "en": "young people supported (approx.)",
+          "ar": "شابًا تمت مواكبتهم (تقريبًا)"
+        }
       },
       {
         "key": "km-traveled",
         "value": 3400,
-        "unit": { "fr": "km" },
-        "label": { "fr": "parcourus (plus de)" }
+        "unit": {
+          "fr": "km",
+          "en": "km",
+          "ar": "كلم"
+        },
+        "label": {
+          "fr": "parcourus (plus de)",
+          "en": "travelled (more than)",
+          "ar": "مقطوعة (أكثر من)"
+        }
       },
       {
         "key": "forum-participants",
         "value": 1500,
         "label": {
-          "fr": "jeunes au Forum International de l'Étudiant (plus de)"
+          "fr": "jeunes au Forum International de l'Étudiant (plus de)",
+          "en": "young people at the International Student Forum (more than)",
+          "ar": "شابًا في المنتدى الدولي للطالب (أكثر من)"
         }
       },
       {
         "key": "face-to-face",
         "value": 2400,
-        "label": { "fr": "en face à face dans 9 établissements (environ)" }
+        "label": {
+          "fr": "en face à face dans 9 établissements (environ)",
+          "en": "met in person in 9 schools (approx.)",
+          "ar": "لقاءً مباشرًا في 9 مؤسسات (تقريبًا)"
+        }
       },
       {
         "key": "private-consulting",
         "value": 168,
-        "label": { "fr": "séances de consulting privé" }
+        "label": {
+          "fr": "séances de consulting privé",
+          "en": "private consulting sessions",
+          "ar": "حصة استشارة خاصة"
+        }
       },
       {
         "key": "whatsapp-pupils",
         "value": 539,
-        "label": { "fr": "élèves dans les groupes WhatsApp" }
+        "label": {
+          "fr": "élèves dans les groupes WhatsApp",
+          "en": "pupils in the WhatsApp groups",
+          "ar": "تلميذًا في مجموعات واتساب"
+        }
       },
       {
         "key": "ensam-forums",
         "value": 560,
-        "label": { "fr": "participations aux forums ENSAM" }
+        "label": {
+          "fr": "participations aux forums ENSAM",
+          "en": "ENSAM forums attended",
+          "ar": "مشاركات في منتديات ENSAM"
+        }
       },
       {
         "key": "schools-ranked",
         "value": 27,
-        "label": { "fr": "écoles classées en ligne" }
+        "label": {
+          "fr": "écoles classées en ligne",
+          "en": "schools ranked online",
+          "ar": "مدرسة مصنفة على الإنترنت"
+        }
       }
     ],
     "platformIds": ["godem-platform"],
@@ -136,10 +250,20 @@
   {
     "slug": "iqraa",
     "poleSlug": "solidarity",
-    "name": { "fr": "IQRAA" },
-    "tagline": { "fr": "Redonner les mots : lire, écrire, communiquer" },
+    "name": {
+      "fr": "IQRAA",
+      "en": "IQRAA",
+      "ar": "IQRAA"
+    },
+    "tagline": {
+      "fr": "Redonner les mots : lire, écrire, communiquer",
+      "en": "Giving words back: reading, writing, communicating",
+      "ar": "إعادة الكلمات: القراءة، الكتابة، التواصل"
+    },
     "description": {
-      "fr": "Lecture, soutien scolaire, une bibliothèque au douar Tizi, deux prototypes d'ingénierie (Eden AI et MIPAD)."
+      "fr": "Lecture, soutien scolaire, une bibliothèque au douar Tizi, deux prototypes d'ingénierie (Eden AI et MIPAD).",
+      "en": "Reading, tutoring, a library in the Tizi douar, two engineering prototypes (Eden AI and MIPAD).",
+      "ar": "القراءة، الدعم المدرسي، مكتبة بدوار تيزي، ونموذجان هندسيان أوليان (Eden AI وMIPAD)."
     },
     "logo": "/images/projects/iqraa.webp",
     "gallery": [],
@@ -147,38 +271,70 @@
       {
         "key": "beneficiaries",
         "value": 180,
-        "label": { "fr": "bénéficiaires (environ)" }
+        "label": {
+          "fr": "bénéficiaires (environ)",
+          "en": "beneficiaries (approx.)",
+          "ar": "مستفيدًا (تقريبًا)"
+        }
       },
       {
         "key": "hours-with-children",
         "value": 48,
-        "unit": { "fr": "h" },
-        "label": { "fr": "avec des enfants" }
+        "unit": {
+          "fr": "h",
+          "en": "h",
+          "ar": "ساعة"
+        },
+        "label": {
+          "fr": "avec des enfants",
+          "en": "with children",
+          "ar": "مع الأطفال"
+        }
       },
       {
         "key": "stories-told",
         "value": 120,
-        "label": { "fr": "histoires racontées (plus de)" }
+        "label": {
+          "fr": "histoires racontées (plus de)",
+          "en": "stories told (more than)",
+          "ar": "قصة محكية (أكثر من)"
+        }
       },
       {
         "key": "orphans",
         "value": 40,
-        "label": { "fr": "orphelins, 6 séances (plus de)" }
+        "label": {
+          "fr": "orphelins, 6 séances (plus de)",
+          "en": "orphans, 6 sessions (more than)",
+          "ar": "يتيمًا، 6 حصص (أكثر من)"
+        }
       },
       {
         "key": "library-books",
         "value": 50,
-        "label": { "fr": "livres dans la bibliothèque" }
+        "label": {
+          "fr": "livres dans la bibliothèque",
+          "en": "books in the library",
+          "ar": "كتابًا في المكتبة"
+        }
       },
       {
         "key": "olympiad-pupils",
         "value": 40,
-        "label": { "fr": "élèves, 3 olympiades (plus de)" }
+        "label": {
+          "fr": "élèves, 3 olympiades (plus de)",
+          "en": "pupils, 3 olympiads (more than)",
+          "ar": "تلميذًا، 3 أولمبيادات (أكثر من)"
+        }
       },
       {
         "key": "book-exchange-students",
         "value": 100,
-        "label": { "fr": "étudiants en échange de livres (plus de)" }
+        "label": {
+          "fr": "étudiants en échange de livres (plus de)",
+          "en": "students exchanging books (more than)",
+          "ar": "طالبًا في تبادل الكتب (أكثر من)"
+        }
       }
     ],
     "platformIds": ["waraqa"],
@@ -188,12 +344,20 @@
   {
     "slug": "golden-wishes",
     "poleSlug": "solidarity",
-    "name": { "fr": "Golden Wishes" },
+    "name": {
+      "fr": "Golden Wishes",
+      "en": "Golden Wishes",
+      "ar": "Golden Wishes"
+    },
     "tagline": {
-      "fr": "Réaliser les souhaits d'enfants en service d'oncologie"
+      "fr": "Réaliser les souhaits d'enfants en service d'oncologie",
+      "en": "Granting the wishes of children in oncology wards",
+      "ar": "تحقيق أمنيات الأطفال في مصالح علاج الأورام"
     },
     "description": {
-      "fr": "Réalisation de souhaits d'enfants en service d'oncologie et un arbre à souhaits numérique. Les histoires et images de patients sont traitées avec des règles de consentement strictes."
+      "fr": "Réalisation de souhaits d'enfants en service d'oncologie et un arbre à souhaits numérique. Les histoires et images de patients sont traitées avec des règles de consentement strictes.",
+      "en": "Granting the wishes of children in oncology wards, and a digital wish tree. Patients' stories and pictures are handled under strict consent rules.",
+      "ar": "تحقيق أمنيات الأطفال في مصالح علاج الأورام، وشجرة أمنيات رقمية. تُعالَج قصص المرضى وصورهم وفق قواعد صارمة للموافقة."
     },
     "logo": "/images/projects/golden-wishes.webp",
     "gallery": [],
@@ -201,18 +365,28 @@
       {
         "key": "wishes-granted",
         "value": 4,
-        "label": { "fr": "souhaits réalisés" }
+        "label": {
+          "fr": "souhaits réalisés",
+          "en": "wishes granted",
+          "ar": "أمنية محققة"
+        }
       },
       {
         "key": "oncology-children",
         "value": 50,
-        "label": { "fr": "enfants en service d'oncologie (environ)" }
+        "label": {
+          "fr": "enfants en service d'oncologie (environ)",
+          "en": "children in oncology wards (approx.)",
+          "ar": "طفلًا في مصالح علاج الأورام (تقريبًا)"
+        }
       },
       {
         "key": "zoo-trip-children",
         "value": 40,
         "label": {
-          "fr": "enfants lors d'une sortie au zoo d'Aïn Sebaâ (environ)"
+          "fr": "enfants lors d'une sortie au zoo d'Aïn Sebaâ (environ)",
+          "en": "children on a trip to the Aïn Sebaâ zoo (approx.)",
+          "ar": "طفلًا في خرجة إلى حديقة حيوانات عين السبع (تقريبًا)"
         }
       }
     ],
@@ -223,10 +397,20 @@
   {
     "slug": "jlm-junior",
     "poleSlug": "solidarity",
-    "name": { "fr": "JLM Junior" },
-    "tagline": { "fr": "Former la relève dès le lycée" },
+    "name": {
+      "fr": "JLM Junior",
+      "en": "JLM Junior",
+      "ar": "JLM Junior"
+    },
+    "tagline": {
+      "fr": "Former la relève dès le lycée",
+      "en": "Training the next generation from high school",
+      "ar": "تكوين الخلف منذ الثانوي"
+    },
     "description": {
-      "fr": "Formation de la nouvelle génération dès le lycée."
+      "fr": "Formation de la nouvelle génération dès le lycée.",
+      "en": "Training the new generation from high school onward.",
+      "ar": "تكوين الجيل الجديد منذ المرحلة الثانوية."
     },
     "logo": "/images/projects/jlm-junior.webp",
     "gallery": [],
@@ -234,22 +418,38 @@
       {
         "key": "high-school-trained",
         "value": 75,
-        "label": { "fr": "lycéens formés" }
+        "label": {
+          "fr": "lycéens formés",
+          "en": "high school students trained",
+          "ar": "تلميذًا ثانويًا تم تكوينهم"
+        }
       },
       {
         "key": "electronics-sessions",
         "value": 9,
-        "label": { "fr": "séances d'électronique et Arduino" }
+        "label": {
+          "fr": "séances d'électronique et Arduino",
+          "en": "electronics and Arduino sessions",
+          "ar": "حصة في الإلكترونيك وArduino"
+        }
       },
       {
         "key": "meals-ramadan",
         "value": 100,
-        "label": { "fr": "repas distribués pendant le Ramadan" }
+        "label": {
+          "fr": "repas distribués pendant le Ramadan",
+          "en": "meals handed out during Ramadan",
+          "ar": "وجبة موزعة خلال رمضان"
+        }
       },
       {
         "key": "retirement-home-mornings",
         "value": 1,
-        "label": { "fr": "matinée dans une maison de retraite" }
+        "label": {
+          "fr": "matinée dans une maison de retraite",
+          "en": "morning at a retirement home",
+          "ar": "صبيحة في دار للمسنين"
+        }
       }
     ],
     "platformIds": [],
@@ -259,10 +459,20 @@
   {
     "slug": "greenovators",
     "poleSlug": "environment",
-    "name": { "fr": "Greenovators" },
-    "tagline": { "fr": "L'écologie rencontre l'innovation" },
+    "name": {
+      "fr": "Greenovators",
+      "en": "Greenovators",
+      "ar": "Greenovators"
+    },
+    "tagline": {
+      "fr": "L'écologie rencontre l'innovation",
+      "en": "Ecology meets innovation",
+      "ar": "حين تلتقي البيئة بالابتكار"
+    },
     "description": {
-      "fr": "Nettoyages de plages et d'écoles, ateliers de jardinage, un agent IA qui réduit l'empreinte carbone des serveurs en supprimant les données inutiles."
+      "fr": "Nettoyages de plages et d'écoles, ateliers de jardinage, un agent IA qui réduit l'empreinte carbone des serveurs en supprimant les données inutiles.",
+      "en": "Beach and school cleanups, gardening workshops, an AI agent that cuts the carbon footprint of servers by deleting unneeded data.",
+      "ar": "تنظيف الشواطئ والمدارس، ورشات البستنة، ووكيل ذكاء اصطناعي يقلّص البصمة الكربونية للخوادم بحذف البيانات غير الضرورية."
     },
     "logo": "/images/projects/greenovators.webp",
     "gallery": [],
@@ -270,30 +480,66 @@
       {
         "key": "waste-this-year-kg",
         "value": 250,
-        "unit": { "fr": "kg" },
-        "label": { "fr": "de déchets cette année" }
+        "unit": {
+          "fr": "kg",
+          "en": "kg",
+          "ar": "كلغ"
+        },
+        "label": {
+          "fr": "de déchets cette année",
+          "en": "of waste this year",
+          "ar": "من النفايات هذه السنة"
+        }
       },
       {
         "key": "waste-since-start-tonnes",
         "value": 3,
-        "unit": { "fr": "tonnes" },
-        "label": { "fr": "depuis le début (plus de)" }
+        "unit": {
+          "fr": "tonnes",
+          "en": "tonnes",
+          "ar": "طن"
+        },
+        "label": {
+          "fr": "depuis le début (plus de)",
+          "en": "since the start (more than)",
+          "ar": "منذ البداية (أكثر من)"
+        }
       },
       {
         "key": "outings",
         "value": 4,
-        "label": { "fr": "sorties (plages et cimetière)" }
+        "label": {
+          "fr": "sorties (plages et cimetière)",
+          "en": "outings (beaches and a cemetery)",
+          "ar": "خرجات (شواطئ ومقبرة)"
+        }
       },
       {
         "key": "school-cleanups",
         "value": 6,
-        "label": { "fr": "actions de nettoyage scolaire" }
+        "label": {
+          "fr": "actions de nettoyage scolaire",
+          "en": "school cleanup actions",
+          "ar": "عملية تنظيف مدرسية"
+        }
       },
-      { "key": "plants", "value": 130, "label": { "fr": "plantes" } },
+      {
+        "key": "plants",
+        "value": 130,
+        "label": {
+          "fr": "plantes",
+          "en": "plants",
+          "ar": "نبتة"
+        }
+      },
       {
         "key": "orphans-aware",
         "value": 55,
-        "label": { "fr": "orphelins sensibilisés" }
+        "label": {
+          "fr": "orphelins sensibilisés",
+          "en": "orphans made aware",
+          "ar": "يتيمًا تمت توعيتهم"
+        }
       }
     ],
     "platformIds": [],
@@ -303,35 +549,73 @@
   {
     "slug": "recycle-it",
     "poleSlug": "environment",
-    "name": { "fr": "Recycle It" },
-    "tagline": { "fr": "Le déchet comme matière première" },
+    "name": {
+      "fr": "Recycle It",
+      "en": "Recycle It",
+      "ar": "Recycle It"
+    },
+    "tagline": {
+      "fr": "Le déchet comme matière première",
+      "en": "Waste as a raw material",
+      "ar": "النفايات كمادة أولية"
+    },
     "description": {
-      "fr": "Ateliers avec des enfants et une plateforme intelligente proposant des idées de réemploi."
+      "fr": "Ateliers avec des enfants et une plateforme intelligente proposant des idées de réemploi.",
+      "en": "Workshops with children and a smart platform that suggests reuse ideas.",
+      "ar": "ورشات مع الأطفال ومنصة ذكية تقترح أفكارًا لإعادة الاستعمال."
     },
     "logo": "/images/projects/recycle-it.webp",
     "gallery": [],
     "stats": [
-      { "key": "children", "value": 180, "label": { "fr": "enfants" } },
+      {
+        "key": "children",
+        "value": 180,
+        "label": {
+          "fr": "enfants",
+          "en": "children",
+          "ar": "طفلًا"
+        }
+      },
       {
         "key": "field-actions",
         "value": 5,
-        "label": { "fr": "actions de terrain" }
+        "label": {
+          "fr": "actions de terrain",
+          "en": "field actions",
+          "ar": "عملية ميدانية"
+        }
       },
       {
         "key": "cardboard-kg",
         "value": 20,
-        "unit": { "fr": "kg" },
-        "label": { "fr": "de carton transformé" }
+        "unit": {
+          "fr": "kg",
+          "en": "kg",
+          "ar": "كلغ"
+        },
+        "label": {
+          "fr": "de carton transformé",
+          "en": "of cardboard transformed",
+          "ar": "من الورق المقوى المحوَّل"
+        }
       },
       {
         "key": "bottles-reused",
         "value": 100,
-        "label": { "fr": "bouteilles réemployées" }
+        "label": {
+          "fr": "bouteilles réemployées",
+          "en": "bottles reused",
+          "ar": "قنينة أعيد استعمالها"
+        }
       },
       {
         "key": "straws-reused",
         "value": 100,
-        "label": { "fr": "pailles réemployées" }
+        "label": {
+          "fr": "pailles réemployées",
+          "en": "straws reused",
+          "ar": "قصبة شرب أعيد استعمالها"
+        }
       }
     ],
     "platformIds": ["recycle-it-platform"],
@@ -341,10 +625,20 @@
   {
     "slug": "get-a-plet",
     "poleSlug": "environment",
-    "name": { "fr": "Get a Plet" },
-    "tagline": { "fr": "Prendre soin des êtres vivants" },
+    "name": {
+      "fr": "Get a Plet",
+      "en": "Get a Plet",
+      "ar": "Get a Plet"
+    },
+    "tagline": {
+      "fr": "Prendre soin des êtres vivants",
+      "en": "Caring for living beings",
+      "ar": "العناية بالكائنات الحية"
+    },
     "description": {
-      "fr": "Nourrir les animaux errants, sensibiliser au bien-être animal, un « refuge numérique » en développement (adoption, boutique, panneau d'affichage)."
+      "fr": "Nourrir les animaux errants, sensibiliser au bien-être animal, un « refuge numérique » en développement (adoption, boutique, panneau d'affichage).",
+      "en": "Feeding stray animals, raising awareness of animal welfare, and a \"digital shelter\" in development (adoption, shop, notice board).",
+      "ar": "إطعام الحيوانات الضالة، التوعية برفاه الحيوان، و«ملجأ رقمي» قيد التطوير (تبنٍّ، متجر، لوحة إعلانات)."
     },
     "logo": "/images/projects/get-a-plet.webp",
     "gallery": [],
@@ -352,7 +646,11 @@
       {
         "key": "children-aware",
         "value": 170,
-        "label": { "fr": "enfants sensibilisés" }
+        "label": {
+          "fr": "enfants sensibilisés",
+          "en": "children made aware",
+          "ar": "طفلًا تمت توعيتهم"
+        }
       }
     ],
     "platformIds": ["get-a-plet-shelter"],
@@ -362,10 +660,20 @@
   {
     "slug": "handmade-blkhir",
     "poleSlug": "social-entrepreneurship",
-    "name": { "fr": "Handmade B'lkhir" },
-    "tagline": { "fr": "Aider à construire sa propre activité" },
+    "name": {
+      "fr": "Handmade B'lkhir",
+      "en": "Handmade B'lkhir",
+      "ar": "Handmade B'lkhir"
+    },
+    "tagline": {
+      "fr": "Aider à construire sa propre activité",
+      "en": "Helping people build their own business",
+      "ar": "المساعدة على بناء نشاط خاص"
+    },
     "description": {
-      "fr": "Trois entrepreneurs accompagnés. Kawtar : de 500 à 2200 DH par mois en 3 ans, pic de Ramadan à 7300 DH, activité transmise à sa fille Salma, accompagnement clos. Abdelhak : fleuriste digitalisé, +26% de chiffre d'affaires en 3 mois, fournisseur officiel JLM, 500 fleurs offertes pour la Journée de la femme. Brahim : artisan de mobilier en carton, accompagnement démarré cette année. Prénoms seuls, avec consentement."
+      "fr": "Trois entrepreneurs accompagnés. Kawtar : de 500 à 2200 DH par mois en 3 ans, pic de Ramadan à 7300 DH, activité transmise à sa fille Salma, accompagnement clos. Abdelhak : fleuriste digitalisé, +26% de chiffre d'affaires en 3 mois, fournisseur officiel JLM, 500 fleurs offertes pour la Journée de la femme. Brahim : artisan de mobilier en carton, accompagnement démarré cette année. Prénoms seuls, avec consentement.",
+      "en": "Three entrepreneurs supported. Kawtar: from 500 to 2,200 DH a month in 3 years, a Ramadan peak of 7,300 DH, business handed over to her daughter Salma, support completed. Abdelhak: a florist who went digital, +26% revenue in 3 months, official JLM supplier, 500 flowers donated for Women's Day. Brahim: a cardboard furniture craftsman, support started this year. First names only, with consent.",
+      "ar": "مواكبة ثلاثة مقاولين. كوثر: من 500 إلى 2200 درهم شهريًا في 3 سنوات، وذروة في رمضان بلغت 7300 درهم، ونقلت نشاطها إلى ابنتها سلمى، وانتهت المواكبة. عبد الحق: بائع زهور رقمن نشاطه، زيادة 26% في رقم المعاملات خلال 3 أشهر، المورّد الرسمي لـ JLM، و500 زهرة مُهداة بمناسبة اليوم العالمي للمرأة. إبراهيم: حرفي في صناعة الأثاث من الورق المقوى، بدأت مواكبته هذه السنة. الأسماء الشخصية فقط، بموافقة أصحابها."
     },
     "logo": "/images/projects/handmade-blkhir.webp",
     "gallery": [],
@@ -373,21 +681,39 @@
       {
         "key": "kawtar-growth-mad",
         "value": 2200,
-        "unit": { "fr": "DH/mois" },
-        "label": { "fr": "revenu de Kawtar (depuis 500 DH)" }
+        "unit": {
+          "fr": "DH/mois",
+          "en": "DH/month",
+          "ar": "درهم/شهر"
+        },
+        "label": {
+          "fr": "revenu de Kawtar (depuis 500 DH)",
+          "en": "Kawtar's income (up from 500 DH)",
+          "ar": "دخل كوثر (بعد أن كان 500 درهم)"
+        }
       },
       {
         "key": "abdelhak-revenue-growth",
         "value": 26,
-        "unit": { "fr": "%" },
+        "unit": {
+          "fr": "%",
+          "en": "%",
+          "ar": "%"
+        },
         "label": {
-          "fr": "croissance du chiffre d'affaires d'Abdelhak en 3 mois"
+          "fr": "croissance du chiffre d'affaires d'Abdelhak en 3 mois",
+          "en": "growth in Abdelhak's revenue in 3 months",
+          "ar": "نمو رقم معاملات عبد الحق خلال 3 أشهر"
         }
       },
       {
         "key": "flowers-offered",
         "value": 500,
-        "label": { "fr": "fleurs offertes pour la Journée de la femme" }
+        "label": {
+          "fr": "fleurs offertes pour la Journée de la femme",
+          "en": "flowers donated for Women's Day",
+          "ar": "زهرة مُهداة بمناسبة اليوم العالمي للمرأة"
+        }
       }
     ],
     "platformIds": ["handmade-blkhir-shop"],

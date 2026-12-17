@@ -1,56 +1,88 @@
 [
   {
     "key": "beneficiaries",
-    "label": { "fr": "bénéficiaires" },
+    "label": {
+      "fr": "bénéficiaires",
+      "en": "beneficiaries",
+      "ar": "مستفيدًا"
+    },
     "value": 11986,
     "source": "Rapport annuel JLM 2026",
     "asOf": "2026"
   },
   {
     "key": "km-traveled",
-    "label": { "fr": "km parcourus" },
+    "label": {
+      "fr": "km parcourus",
+      "en": "km travelled",
+      "ar": "كلم مقطوعة"
+    },
     "value": 7256,
     "source": "Rapport annuel JLM 2026",
     "asOf": "2026"
   },
   {
     "key": "technical-solutions",
-    "label": { "fr": "solutions techniques" },
+    "label": {
+      "fr": "solutions techniques",
+      "en": "technical solutions",
+      "ar": "حلول تقنية"
+    },
     "value": 10,
     "source": "Rapport annuel JLM 2026",
     "asOf": "2026"
   },
   {
     "key": "active-members",
-    "label": { "fr": "membres actifs" },
+    "label": {
+      "fr": "membres actifs",
+      "en": "active members",
+      "ar": "عضوًا نشيطًا"
+    },
     "value": 135,
     "source": "Rapport annuel JLM 2026",
     "asOf": "2026"
   },
   {
     "key": "projects-in-poles",
-    "label": { "fr": "projets dans 3 pôles" },
+    "label": {
+      "fr": "projets dans 3 pôles",
+      "en": "projects in 3 pôles",
+      "ar": "مشاريع في 3 أقطاب"
+    },
     "value": 9,
     "source": "Rapport annuel JLM 2026",
     "asOf": "2026"
   },
   {
     "key": "caravans",
-    "label": { "fr": "caravanes" },
+    "label": {
+      "fr": "caravanes",
+      "en": "caravans",
+      "ar": "قوافل"
+    },
     "value": 2,
     "source": "Rapport annuel JLM 2026",
     "asOf": "2026"
   },
   {
     "key": "members-trained-since-2014",
-    "label": { "fr": "membres formés depuis 2014 (plus de)" },
+    "label": {
+      "fr": "membres formés depuis 2014 (plus de)",
+      "en": "members trained since 2014 (more than)",
+      "ar": "عضوًا تم تكوينهم منذ 2014 (أكثر من)"
+    },
     "value": 600,
     "source": "Rapport annuel JLM 2026",
     "asOf": "2026"
   },
   {
     "key": "lives-touched-since-2014",
-    "label": { "fr": "vies touchées depuis 2014 (environ)" },
+    "label": {
+      "fr": "vies touchées depuis 2014 (environ)",
+      "en": "lives touched since 2014 (approx.)",
+      "ar": "حياة تأثرت منذ 2014 (تقريبًا)"
+    },
     "value": 12000,
     "source": "Rapport annuel JLM 2026",
     "asOf": "2026"

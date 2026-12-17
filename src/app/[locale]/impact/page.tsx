@@ -10,7 +10,7 @@ import { Container } from "@/components/ui/Container";
 import { CountUp } from "@/components/ui/CountUp";
 import { PoleBadge } from "@/components/ui/Badge";
 import { LinkButton } from "@/components/ui/Button";
-import { FallbackNote, fallbackAttrs } from "@/components/ui/FallbackNote";
+import { fallbackAttrs } from "@/components/ui/fallbackAttrs";
 import { FlagshipActions } from "@/components/sections/FlagshipActions";
 import { CUMULATIVE_SUFFIX } from "@/lib/admin/stat-key";
 
@@ -63,9 +63,6 @@ export default async function ImpactPage({
       stats.map((s) => [`${s.source}|${s.asOf}`, s] as const),
     ).values(),
   ];
-  const labelsFallback = stats.some(
-    (s) => resolveLocalized(s.label, locale).isFallback,
-  );
   const format = new Intl.NumberFormat(locale);
 
   return (
@@ -81,7 +78,7 @@ export default async function ImpactPage({
             <h2 id="impact-figures" className="mb-6 text-3xl">
               {t("figuresTitle", { year: yearFigures[0]?.asOf ?? "" })}
             </h2>
-            <FallbackNote show={labelsFallback} />
+
             <dl className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-3">
               {yearFigures.map((stat, i) => {
                 const label = resolveLocalized(stat.label, locale);

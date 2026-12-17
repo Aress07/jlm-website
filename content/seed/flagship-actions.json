@@ -1,55 +1,85 @@
 [
   {
     "slug": "focus-6",
-    "title": { "fr": "FOCUS 6.0" },
+    "title": {
+      "fr": "FOCUS 6.0",
+      "en": "FOCUS 6.0",
+      "ar": "FOCUS 6.0"
+    },
     "year": 2026,
     "investedMAD": 10000,
     "people": 3,
     "summary": {
-      "fr": "Thème « Last Day on Earth », budget de 10 000 DH, 3 lauréats équipés."
+      "fr": "Thème « Last Day on Earth », budget de 10 000 DH, 3 lauréats équipés.",
+      "en": "Theme \"Last Day on Earth\", a 10,000 DH budget, 3 winners equipped.",
+      "ar": "موضوع «Last Day on Earth»، بميزانية 10 000 درهم، وتجهيز 3 فائزين."
     },
     "photos": []
   },
   {
     "slug": "azul",
-    "title": { "fr": "AZUL" },
+    "title": {
+      "fr": "AZUL",
+      "en": "AZUL",
+      "ar": "AZUL"
+    },
     "year": 2026,
     "investedMAD": 22000,
     "summary": {
-      "fr": "76 paniers alimentaires, plus de 22 000 DH remis à des familles."
+      "fr": "76 paniers alimentaires, plus de 22 000 DH remis à des familles.",
+      "en": "76 food baskets, more than 22,000 DH given to families.",
+      "ar": "76 سلة غذائية، بما يفوق 22 000 درهم لفائدة الأسر."
     },
     "photos": []
   },
   {
     "slug": "winter-caravan-al-haouz",
-    "title": { "fr": "Caravane d'hiver Al Haouz" },
+    "title": {
+      "fr": "Caravane d'hiver Al Haouz",
+      "en": "Al Haouz winter caravan",
+      "ar": "القافلة الشتوية بالحوز"
+    },
     "year": 2026,
     "investedMAD": 11000,
     "people": 155,
     "summary": {
-      "fr": "11 000 DH investis, 55 familles, plus de 155 personnes."
+      "fr": "11 000 DH investis, 55 familles, plus de 155 personnes.",
+      "en": "11,000 DH invested, 55 families, more than 155 people.",
+      "ar": "11 000 درهم مستثمرة، 55 أسرة، أكثر من 155 شخصًا."
     },
     "photos": []
   },
   {
     "slug": "caravan-lina-4-tizi",
-    "title": { "fr": "Caravane Lina 4.0, douar Tizi" },
+    "title": {
+      "fr": "Caravane Lina 4.0, douar Tizi",
+      "en": "Lina 4.0 caravan, Tizi douar",
+      "ar": "قافلة لينا 4.0، دوار تيزي"
+    },
     "year": 2026,
     "investedMAD": 70000,
     "people": 40,
     "summary": {
-      "fr": "70 000 DH investis, 3 jours, école repeinte, mosquée rénovée, 40 élèves (cours, certificats, sacs d'école)."
+      "fr": "70 000 DH investis, 3 jours, école repeinte, mosquée rénovée, 40 élèves (cours, certificats, sacs d'école).",
+      "en": "70,000 DH invested, 3 days, a school repainted, a mosque renovated, 40 pupils (lessons, certificates, school bags).",
+      "ar": "70 000 درهم مستثمرة، 3 أيام، إعادة صباغة مدرسة، ترميم مسجد، 40 تلميذًا (دروس، شواهد، محافظ مدرسية)."
     },
     "photos": []
   },
   {
     "slug": "al-haouz-well",
-    "title": { "fr": "Puits Al Haouz" },
+    "title": {
+      "fr": "Puits Al Haouz",
+      "en": "Al Haouz well",
+      "ar": "بئر الحوز"
+    },
     "year": 2026,
     "investedMAD": 60000,
     "people": 1200,
     "summary": {
-      "fr": "60 000 DH, 30 m de profondeur, 300 familles, 1 200 personnes."
+      "fr": "60 000 DH, 30 m de profondeur, 300 familles, 1 200 personnes.",
+      "en": "60,000 DH, 30 m deep, 300 families, 1,200 people.",
+      "ar": "60 000 درهم، بعمق 30 مترًا، 300 أسرة، 1 200 شخص."
     },
     "photos": []
   }

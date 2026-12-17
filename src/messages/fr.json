@@ -79,9 +79,6 @@
     "printNoContacts": "Retrouvez toutes nos coordonnées sur notre site.",
     "backToCard": "Retour à la carte"
   },
-  "fallback": {
-    "translationInProgress": "Traduction en cours"
-  },
   "donate": {
     "title": "Faire un don",
     "intro": "Chaque don nous permet de poursuivre nos actions de solidarité, d'environnement et d'entrepreneuriat social.",

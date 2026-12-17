@@ -8,7 +8,7 @@ import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { Link } from "@/lib/i18n/navigation";
 import { ProjectLogo } from "@/components/sections/ProjectLogo";
-import { FallbackNote, fallbackAttrs } from "@/components/ui/FallbackNote";
+import { fallbackAttrs } from "@/components/ui/fallbackAttrs";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
@@ -86,13 +86,6 @@ export default async function PolePage({
           >
             {description.text}
           </p>
-          <div className="mt-4">
-            <FallbackNote
-              show={
-                name.isFallback || tagline.isFallback || description.isFallback
-              }
-            />
-          </div>
         </Container>
       </div>
 

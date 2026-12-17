@@ -10,7 +10,7 @@ import { LinkButton } from "@/components/ui/Button";
 import { PlatformLink } from "@/components/sections/PlatformLink";
 import { getPlatformLinkLabels } from "@/components/sections/platform-link-labels";
 import { ProjectLogo } from "@/components/sections/ProjectLogo";
-import { FallbackNote, fallbackAttrs } from "@/components/ui/FallbackNote";
+import { fallbackAttrs } from "@/components/ui/fallbackAttrs";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { BreadcrumbJsonLd } from "@/components/seo/BreadcrumbJsonLd";
 
@@ -83,11 +83,6 @@ export default async function ProjectDetailPage({
       >
         {description.text}
       </p>
-      <div className="mt-4">
-        <FallbackNote
-          show={name.isFallback || tagline.isFallback || description.isFallback}
-        />
-      </div>
 
       {project.stats.length > 0 && (
         <section className="mt-8">

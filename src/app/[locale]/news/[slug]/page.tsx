@@ -11,7 +11,7 @@ import { pageMetadata, jsonLd, localizedPath } from "@/lib/seo/metadata";
 import { absoluteUrl } from "@/lib/seo/site-url";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
-import { FallbackNote, fallbackAttrs } from "@/components/ui/FallbackNote";
+import { fallbackAttrs } from "@/components/ui/fallbackAttrs";
 import { Link } from "@/lib/i18n/navigation";
 import { PostCard, postTypeKey } from "@/components/sections/PostCard";
 import { ShareLinks } from "@/components/sections/ShareLinks";
@@ -124,11 +124,6 @@ export default async function PostPage({ params }: { params: Params }) {
         >
           {excerpt.text}
         </p>
-        <div className="mt-3">
-          <FallbackNote
-            show={title.isFallback || excerpt.isFallback || body.isFallback}
-          />
-        </div>
 
         {post.cover && (
           // eslint-disable-next-line @next/next/no-img-element -- admin-entered storage URLs, not wired to next/image remotePatterns yet

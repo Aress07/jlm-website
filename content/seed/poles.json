@@ -1,12 +1,20 @@
 [
   {
     "slug": "solidarity",
-    "name": { "fr": "Solidarité" },
+    "name": {
+      "fr": "Solidarité",
+      "en": "Solidarity",
+      "ar": "التضامن"
+    },
     "tagline": {
-      "fr": "Éducation, lecture, souhaits d'enfants et la relève de demain"
+      "fr": "Éducation, lecture, souhaits d'enfants et la relève de demain",
+      "en": "Education, reading, children's wishes and tomorrow's generation",
+      "ar": "التعليم، القراءة، أمنيات الأطفال وجيل الغد"
     },
     "description": {
-      "fr": "Le pôle Solidarité réunit cinq projets : SmartED (éducation par la technologie et le jeu), GODEM (orientation scolaire et professionnelle), IQRAA (lecture et écriture), Golden Wishes (souhaits d'enfants en service d'oncologie) et JLM Junior (formation des lycéens)."
+      "fr": "Le pôle Solidarité réunit cinq projets : SmartED (éducation par la technologie et le jeu), GODEM (orientation scolaire et professionnelle), IQRAA (lecture et écriture), Golden Wishes (souhaits d'enfants en service d'oncologie) et JLM Junior (formation des lycéens).",
+      "en": "The Solidarity pôle brings together five projects: SmartED (education through technology and play), GODEM (academic and career guidance), IQRAA (reading and writing), Golden Wishes (wishes of children in oncology wards) and JLM Junior (training high school students).",
+      "ar": "يضم قطب التضامن خمسة مشاريع: SmartED (التعليم عبر التكنولوجيا واللعب)، GODEM (التوجيه الدراسي والمهني)، IQRAA (القراءة والكتابة)، Golden Wishes (أمنيات الأطفال في مصالح علاج الأورام) وJLM Junior (تكوين تلاميذ الثانوي)."
     },
     "color": "#F97316",
     "icon": "heart-handshake",
@@ -14,10 +22,20 @@
   },
   {
     "slug": "environment",
-    "name": { "fr": "Environnement" },
-    "tagline": { "fr": "L'écologie rencontre l'innovation" },
+    "name": {
+      "fr": "Environnement",
+      "en": "Environment",
+      "ar": "البيئة"
+    },
+    "tagline": {
+      "fr": "L'écologie rencontre l'innovation",
+      "en": "Ecology meets innovation",
+      "ar": "حين تلتقي البيئة بالابتكار"
+    },
     "description": {
-      "fr": "Le pôle Environnement réunit trois projets : Greenovators (nettoyages et agent IA de nettoyage de données), Recycle It (ateliers de réemploi) et Get a Plet (bien-être animal)."
+      "fr": "Le pôle Environnement réunit trois projets : Greenovators (nettoyages et agent IA de nettoyage de données), Recycle It (ateliers de réemploi) et Get a Plet (bien-être animal).",
+      "en": "The Environment pôle brings together three projects: Greenovators (cleanups and an AI data cleanup agent), Recycle It (reuse workshops) and Get a Plet (animal welfare).",
+      "ar": "يضم قطب البيئة ثلاثة مشاريع: Greenovators (حملات تنظيف ووكيل ذكاء اصطناعي لتنظيف البيانات)، Recycle It (ورشات إعادة الاستعمال) وGet a Plet (رفاه الحيوان)."
     },
     "color": "#16A34A",
     "icon": "leaf",
@@ -25,10 +43,20 @@
   },
   {
     "slug": "social-entrepreneurship",
-    "name": { "fr": "Entrepreneuriat Social" },
-    "tagline": { "fr": "Accompagner la construction d'une activité" },
+    "name": {
+      "fr": "Entrepreneuriat Social",
+      "en": "Social Entrepreneurship",
+      "ar": "المقاولة الاجتماعية"
+    },
+    "tagline": {
+      "fr": "Accompagner la construction d'une activité",
+      "en": "Helping people build a business",
+      "ar": "مواكبة بناء نشاط مدرّ للدخل"
+    },
     "description": {
-      "fr": "Le pôle Entrepreneuriat Social porte le projet Handmade B'lkhir, qui accompagne des entrepreneurs dans le développement de leur propre activité."
+      "fr": "Le pôle Entrepreneuriat Social porte le projet Handmade B'lkhir, qui accompagne des entrepreneurs dans le développement de leur propre activité.",
+      "en": "The Social Entrepreneurship pôle runs the Handmade B'lkhir project, which supports entrepreneurs as they grow their own business.",
+      "ar": "يحتضن قطب المقاولة الاجتماعية مشروع Handmade B'lkhir، الذي يواكب مقاولين في تطوير نشاطهم الخاص."
     },
     "color": "#2563EB",
     "icon": "briefcase",

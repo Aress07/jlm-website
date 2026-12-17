@@ -29,11 +29,21 @@
   {
     "slug": "adha-2027",
     "kind": "adha",
-    "title": { "fr": "Aide Aïd al-Adha 2027" },
-    "summary": {
-      "fr": "TODO(board): résumé et objectif à confirmer avant publication."
+    "title": {
+      "fr": "Aide Aïd al-Adha 2027",
+      "en": "Eid al-Adha aid 2027",
+      "ar": "مساعدة عيد الأضحى 2027"
     },
-    "story": { "fr": "TODO(board): détail à confirmer avant publication." },
+    "summary": {
+      "fr": "TODO(board): résumé et objectif à confirmer avant publication.",
+      "en": "TODO(board): summary and goal to be confirmed before publication.",
+      "ar": "TODO(board): الملخص والهدف في انتظار التأكيد قبل النشر."
+    },
+    "story": {
+      "fr": "TODO(board): détail à confirmer avant publication.",
+      "en": "TODO(board): details to be confirmed before publication.",
+      "ar": "TODO(board): التفاصيل في انتظار التأكيد قبل النشر."
+    },
     "goalMAD": 1,
     "receivedMAD": 0,
     "startsAt": "2027-05-01T00:00:00.000Z",
@@ -46,12 +56,20 @@
   {
     "slug": "winter-caravan-2027",
     "kind": "caravan",
-    "title": { "fr": "Caravane d'hiver 2027" },
+    "title": {
+      "fr": "Caravane d'hiver 2027",
+      "en": "Winter caravan 2027",
+      "ar": "القافلة الشتوية 2027"
+    },
     "summary": {
-      "fr": "TODO(board): résumé et objectif à confirmer avant publication."
+      "fr": "TODO(board): résumé et objectif à confirmer avant publication.",
+      "en": "TODO(board): summary and goal to be confirmed before publication.",
+      "ar": "TODO(board): الملخص والهدف في انتظار التأكيد قبل النشر."
     },
     "story": {
-      "fr": "La caravane d'hiver Al Haouz a mobilisé 11 000 DH pour 55 familles, plus de 155 personnes. TODO(board): destination et objectif de cette année à confirmer."
+      "fr": "La caravane d'hiver Al Haouz a mobilisé 11 000 DH pour 55 familles, plus de 155 personnes. TODO(board): destination et objectif de cette année à confirmer.",
+      "en": "The Al Haouz winter caravan raised 11,000 DH for 55 families, more than 155 people. TODO(board): this year's destination and goal to be confirmed.",
+      "ar": "عبّأت القافلة الشتوية بالحوز 11 000 درهم لفائدة 55 أسرة، أي أكثر من 155 شخصًا. TODO(board): وجهة هذه السنة وهدفها في انتظار التأكيد."
     },
     "goalMAD": 1,
     "receivedMAD": 0,
@@ -65,12 +83,20 @@
   {
     "slug": "well-project-2027",
     "kind": "well",
-    "title": { "fr": "Projet de puits 2027" },
+    "title": {
+      "fr": "Projet de puits 2027",
+      "en": "Well project 2027",
+      "ar": "مشروع البئر 2027"
+    },
     "summary": {
-      "fr": "TODO(board): résumé et objectif à confirmer avant publication."
+      "fr": "TODO(board): résumé et objectif à confirmer avant publication.",
+      "en": "TODO(board): summary and goal to be confirmed before publication.",
+      "ar": "TODO(board): الملخص والهدف في انتظار التأكيد قبل النشر."
     },
     "story": {
-      "fr": "Le puits Al Haouz (60 000 DH, 30 m de profondeur) a desservi 300 familles, 1 200 personnes. TODO(board): localisation et objectif de cette année à confirmer."
+      "fr": "Le puits Al Haouz (60 000 DH, 30 m de profondeur) a desservi 300 familles, 1 200 personnes. TODO(board): localisation et objectif de cette année à confirmer.",
+      "en": "The Al Haouz well (60,000 DH, 30 m deep) served 300 families, 1,200 people. TODO(board): this year's location and goal to be confirmed.",
+      "ar": "زوّدت بئر الحوز (60 000 درهم، بعمق 30 مترًا) 300 أسرة، أي 1 200 شخص. TODO(board): موقع هذه السنة وهدفها في انتظار التأكيد."
     },
     "goalMAD": 1,
     "receivedMAD": 0,

@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/lib/i18n/navigation";
 import { Card } from "@/components/ui/Card";
-import { FallbackNote, fallbackAttrs } from "@/components/ui/FallbackNote";
+import { fallbackAttrs } from "@/components/ui/fallbackAttrs";
 import { resolveLocalized, type AppLocale } from "@/lib/content/locale";
 import { formatDate } from "@/lib/utils/format";
 import type { Post } from "@/lib/validation/schemas";
@@ -63,9 +63,6 @@ export async function PostCard({
       <p className="text-muted text-sm" {...fallbackAttrs(excerpt.isFallback)}>
         {excerpt.text}
       </p>
-      <div className="mt-auto">
-        <FallbackNote show={title.isFallback || excerpt.isFallback} />
-      </div>
     </Card>
   );
 }

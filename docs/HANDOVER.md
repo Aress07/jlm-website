@@ -2,6 +2,12 @@
 
 Updated at every gate and whenever the PM role rotates (risk #13). Read this before picking up the project.
 
+## 2026-12-17: content translated, fallback note removed
+
+- **Done** (branch `feat/content-translations`): Arabic and English for all 146 French-only content fields (pôles, projects and their stats, platforms, impact stats, flagship actions, campaigns). Written into `content/seed/*.json` and into production Firestore with `pnpm translate:content` (fills only empty `ar`/`en` values matched on the seed French; dry run by default, `--apply` to write; re-run shows 0 left).
+- **Removed:** the visible "Traduction en cours" note (`FallbackNote`) and its `fallback.translationInProgress` key. French fallback still works and keeps `lang="fr" dir="ltr"` via `src/components/ui/fallbackAttrs.ts`.
+- **Still open:** native review of these drafts and of the interface strings. Brand names (SmartED, GODEM, etc.) stay in Latin script in Arabic. `TODO(board)` markers in campaign texts were kept in all three languages.
+
 ## 2026-12-16 (evening): backend live, site in database mode
 
 - **Live:** https://jlm-website-lilac.vercel.app now reads Firestore (`jlm-website-41b37`, Spark). Admin login works, the "Phase 4 / no database" notice is gone, all 78 sitemap URLs return 200, security headers present. Lighthouse mobile (live, unloaded run): `/fr` perf 1.0, LCP 1.3 s, TBT 70 ms; `/ar` perf 0.99, LCP 1.3 s; accessibility 1.0 on both.

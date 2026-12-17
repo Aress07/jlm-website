@@ -79,9 +79,6 @@
     "printNoContacts": "Find all our contact details on our website.",
     "backToCard": "Back to the card"
   },
-  "fallback": {
-    "translationInProgress": "Translation in progress"
-  },
   "donate": {
     "title": "Donate",
     "intro": "Every gift lets us keep our solidarity, environment and social entrepreneurship actions going.",
